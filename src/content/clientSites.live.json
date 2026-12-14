@@ -1,0 +1,243 @@
+{
+  "checkedAt": "2026-12-14T06:28:48.843Z",
+  "sites": [
+    {
+      "id": "match-trade",
+      "name": "Match Trade",
+      "url": "https://match-trade.com",
+      "tags": [
+        "finance"
+      ],
+      "image": {
+        "src": "/img/clients/match-trade-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Match Trade website home page"
+      }
+    },
+    {
+      "id": "phoenix-exteriors",
+      "name": "Phoenix Exteriors",
+      "url": "https://phoenixexteriors.com",
+      "tags": [
+        "construction"
+      ],
+      "image": {
+        "src": "/img/clients/phoenix-exteriors-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Phoenix Exteriors website home page"
+      }
+    },
+    {
+      "id": "lifeguard-li",
+      "name": "Lifeguard LI",
+      "url": "https://www.lifeguardli.com",
+      "tags": [
+        "services"
+      ],
+      "image": {
+        "src": "/img/clients/lifeguard-li-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Lifeguard LI website home page"
+      }
+    },
+    {
+      "id": "bauer-energie",
+      "name": "Bauer Energie",
+      "url": "https://bauerenergie.lu",
+      "tags": [
+        "energy"
+      ],
+      "image": {
+        "src": "/img/clients/bauer-energie-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Bauer Energie website home page"
+      }
+    },
+    {
+      "id": "padula-media",
+      "name": "Padula Media",
+      "url": "https://padulamedia.com",
+      "tags": [
+        "agency"
+      ],
+      "image": {
+        "src": "/img/clients/padula-media-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Padula Media website home page"
+      }
+    },
+    {
+      "id": "renovation-toiture",
+      "name": "Rénovation Toiture 78",
+      "url": "https://www.renovation-toiture-78.fr",
+      "tags": [
+        "construction"
+      ],
+      "image": {
+        "src": "/img/clients/renovation-toiture-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Rénovation Toiture 78 website home page"
+      }
+    },
+    {
+      "id": "vinje-naturlegvis",
+      "name": "Vinje Naturlegvis",
+      "url": "https://vinjenaturlegvis.no",
+      "tags": [
+        "community"
+      ],
+      "image": {
+        "src": "/img/clients/vinje-naturlegvis-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Vinje Naturlegvis website home page"
+      }
+    },
+    {
+      "id": "velg-hattfjelldal",
+      "name": "Velg Hattfjelldal",
+      "url": "https://velghattfjelldal.no",
+      "tags": [
+        "community"
+      ],
+      "image": {
+        "src": "/img/clients/velg-hattfjelldal-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Velg Hattfjelldal website home page"
+      }
+    },
+    {
+      "id": "just-add-sugar",
+      "name": "Just Add Sugar",
+      "url": "https://www.justaddsugar.de",
+      "tags": [
+        "agency"
+      ],
+      "image": {
+        "src": "/img/clients/just-add-sugar-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Just Add Sugar website home page"
+      }
+    },
+    {
+      "id": "purpose-in-progress",
+      "name": "Purpose In Progress",
+      "url": "https://purposeinprogress.de",
+      "tags": [
+        "coaching"
+      ],
+      "image": {
+        "src": "/img/clients/purpose-in-progress-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Purpose In Progress website home page"
+      }
+    },
+    {
+      "id": "schreib-coaching",
+      "name": "Schreib Coaching",
+      "url": "https://schreibcoaching.de",
+      "tags": [
+        "coaching"
+      ],
+      "image": {
+        "src": "/img/clients/schreib-coaching-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Schreib Coaching website home page"
+      }
+    },
+    {
+      "id": "big-rock-digital",
+      "name": "Big Rock Digital",
+      "url": "https://bigrockdigital.io",
+      "tags": [
+        "agency"
+      ],
+      "image": {
+        "src": "/img/clients/big-rock-digital-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Big Rock Digital website home page"
+      }
+    },
+    {
+      "id": "sono-health",
+      "name": "Sono Health",
+      "url": "https://www.sono-health.com",
+      "tags": [
+        "health"
+      ],
+      "image": {
+        "src": "/img/clients/sono-health-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Sono Health website home page"
+      }
+    },
+    {
+      "id": "medi-expert",
+      "name": "Medi Expert",
+      "url": "https://mediexpert.io",
+      "tags": [
+        "health"
+      ],
+      "image": {
+        "src": "/img/clients/medi-expert-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Medi Expert website home page"
+      }
+    },
+    {
+      "id": "roof-relief",
+      "name": "Roof Relief",
+      "url": "https://roofrelief.org",
+      "tags": [
+        "community"
+      ],
+      "image": {
+        "src": "/img/clients/roof-relief-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Roof Relief website home page"
+      }
+    },
+    {
+      "id": "boot-service-balk",
+      "name": "Boot Service Balk",
+      "url": "https://bootservicebalk.nl",
+      "tags": [
+        "services"
+      ],
+      "image": {
+        "src": "/img/clients/boot-service-balk-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Boot Service Balk website home page"
+      }
+    },
+    {
+      "id": "joint-heirs-assembly",
+      "name": "Joint Heirs Assembly",
+      "url": "https://www.jointheirsassembly.org",
+      "tags": [
+        "community"
+      ],
+      "image": {
+        "src": "/img/clients/joint-heirs-assembly-640.webp",
+        "w": 640,
+        "h": 320,
+        "alt": "Joint Heirs Assembly website home page"
+      }
+    }
+  ]
+}

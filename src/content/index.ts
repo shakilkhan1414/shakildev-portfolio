@@ -3,7 +3,7 @@ import type { CaseStudy, Cert, Edu, Job, Profile, Repo, SkillGroup, Stat } from 
 export * from './types'
 
 const work = (slug: string, alt: string) => ({ src: `/img/work/${slug}-1280.webp`, w: 1280, h: 640, alt })
-const banner = (name: string, alt: string) => ({ src: `/img/repos/${name}.webp`, w: 1280, h: 320, alt })
+const banner = (name: string, alt: string) => ({ src: `/img/repos/${name}.svg`, w: 1280, h: 320, alt })
 
 export const profile: Profile = {
   name: 'MD Shakil Khan',
