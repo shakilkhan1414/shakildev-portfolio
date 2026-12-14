@@ -1,12 +1,18 @@
-import * as si from 'simple-icons'
+import {
+  siClaude, siCss, siDart, siDocker, siFirebase, siFlutter, siGit, siGithub, siHtml5, siJavascript, siJsonwebtokens,
+  siLaravel, siLinux, siMongodb, siMysql, siNextdotjs, siOllama, siOpenjdk, siPhp, siPostgresql, siPostman, siReact,
+  siRedis, siSpringboot, siTailwindcss, siTypescript, siVuedotjs, siWordpress, siBootstrap,
+} from 'simple-icons'
 
 type SimpleIcon = { path: string; hex: string; title: string }
-const map: Record<string, string> = {
-  Laravel: 'siLaravel', PHP: 'siPhp', 'Spring Boot': 'siSpringboot', Java: 'siOpenjdk', JWT: 'siJsonwebtokens',
-  React: 'siReact', 'Next.js': 'siNextdotjs', 'Vue.js': 'siVuedotjs', TypeScript: 'siTypescript', JavaScript: 'siJavascript',
-  'Tailwind CSS': 'siTailwindcss', Bootstrap: 'siBootstrap', HTML5: 'siHtml5', CSS3: 'siCss', Flutter: 'siFlutter', Dart: 'siDart',
-  Firebase: 'siFirebase', MySQL: 'siMysql', PostgreSQL: 'siPostgresql', MongoDB: 'siMongodb', Redis: 'siRedis', Docker: 'siDocker',
-  Linux: 'siLinux', Git: 'siGit', GitHub: 'siGithub', Postman: 'siPostman', WordPress: 'siWordpress', 'Claude Code': 'siClaude', Ollama: 'siOllama',
+
+// Named imports keep the bundle small (the package has 3000+ icons).
+const map: Record<string, SimpleIcon> = {
+  Laravel: siLaravel, PHP: siPhp, 'Spring Boot': siSpringboot, Java: siOpenjdk, JWT: siJsonwebtokens,
+  React: siReact, 'Next.js': siNextdotjs, 'Vue.js': siVuedotjs, TypeScript: siTypescript, JavaScript: siJavascript,
+  'Tailwind CSS': siTailwindcss, Bootstrap: siBootstrap, HTML5: siHtml5, CSS3: siCss, Flutter: siFlutter, Dart: siDart,
+  Firebase: siFirebase, MySQL: siMysql, PostgreSQL: siPostgresql, MongoDB: siMongodb, Redis: siRedis, Docker: siDocker,
+  Linux: siLinux, Git: siGit, GitHub: siGithub, Postman: siPostman, WordPress: siWordpress, 'Claude Code': siClaude, Ollama: siOllama,
 }
 
 function readable(hex: string) {
@@ -17,7 +23,7 @@ function readable(hex: string) {
 
 /** Brand logo from Simple Icons (CC0), or a monogram when none exists. */
 export function TechLogo({ name, className = 'size-6' }: { name: string; className?: string }) {
-  const icon = (si as unknown as Record<string, SimpleIcon | undefined>)[map[name] ?? '']
+  const icon: SimpleIcon | undefined = map[name]
   if (!icon) {
     const mono = name.replace(/[^A-Za-z ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
     return (

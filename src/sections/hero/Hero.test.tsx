@@ -6,6 +6,7 @@ const state = vi.hoisted(() => ({ can3D: false, sceneLoaded: 0 }))
 vi.mock('../../hooks/useCanRender3D', async (orig) => ({
   ...(await orig<typeof import('../../hooks/useCanRender3D')>()),
   useCanRender3D: () => state.can3D,
+  useDeferred3D: () => state.can3D,
 }))
 vi.mock('./HeroScene', () => {
   state.sceneLoaded++

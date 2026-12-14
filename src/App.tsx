@@ -1,16 +1,19 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
-import { Hero } from './sections/hero/Hero'
 import { ClientSites } from './sections/ClientSites'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
-import { TechStack } from './sections/TechStack'
+import { Hero } from './sections/hero/Hero'
 import { OpenSource } from './sections/OpenSource'
 import { Stats } from './sections/Stats'
+import { TechStack } from './sections/TechStack'
 import { FeaturedWork } from './sections/work/FeaturedWork'
+
+/** Each boundary hydrates as its own unit, so React can yield between sections instead of one long task. */
+const Island = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>
 
 export default function App() {
   useEffect(() => startSmoothScroll(), [])
@@ -19,19 +22,19 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>
-      <Navbar />
+      <Island><Navbar /></Island>
       <main id="main">
-        <Hero />
-        <Stats />
-        <About />
-        <FeaturedWork />
-        <OpenSource />
-        <ClientSites />
-        <Experience />
-        <TechStack />
-        <Contact />
+        <Island><Hero /></Island>
+        <Island><Stats /></Island>
+        <Island><About /></Island>
+        <Island><FeaturedWork /></Island>
+        <Island><OpenSource /></Island>
+        <Island><ClientSites /></Island>
+        <Island><Experience /></Island>
+        <Island><TechStack /></Island>
+        <Island><Contact /></Island>
       </main>
-      <Footer />
+      <Island><Footer /></Island>
     </>
   )
 }

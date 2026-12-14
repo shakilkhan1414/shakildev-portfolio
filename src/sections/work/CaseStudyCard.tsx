@@ -25,7 +25,7 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
       className={`grid items-center gap-10 lg:gap-14 ${flip ? "lg:grid-cols-[0.85fr_1.15fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}
     >
       <div className={`relative ${flip ? 'lg:order-2' : ''}`}>
-        <div className={`pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br ${a.glow} to-transparent blur-3xl`} />
+        <div className={`pointer-events-none absolute inset-x-0 -inset-y-6 -z-10 lg:-inset-6 rounded-[2.5rem] bg-gradient-to-br ${a.glow} to-transparent blur-3xl`} />
         <TiltCard className="rounded-2xl">
           <DeviceFrame image={study.image} url={host} />
         </TiltCard>

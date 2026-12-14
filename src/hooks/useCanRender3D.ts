@@ -24,3 +24,31 @@ export function useCanRender3D(): boolean {
   useEffect(() => setOk(canRender3D()), [])
   return ok
 }
+
+/** Like useCanRender3D, but only turns true once the page has loaded and the main thread is idle, so heavy 3D never delays first paint or input. */
+export function useDeferred3D(delayMs = 1200): boolean {
+  const [ok, setOk] = useState(false)
+  useEffect(() => {
+    if (!canRender3D()) return
+    let cancelled = false
+    let idle = 0
+    const timer: { id?: ReturnType<typeof setTimeout> } = {}
+    const go = () => {
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+      timer.id = setTimeout(() => {
+        if (w.requestIdleCallback) idle = w.requestIdleCallback(() => !cancelled && setOk(true), { timeout: 3000 })
+        else if (!cancelled) setOk(true)
+      }, delayMs)
+    }
+    if (document.readyState === 'complete') go()
+    else window.addEventListener('load', go, { once: true })
+    return () => {
+      cancelled = true
+      clearTimeout(timer.id)
+      window.removeEventListener('load', go)
+      const w = window as Window & { cancelIdleCallback?: (id: number) => void }
+      if (idle) w.cancelIdleCallback?.(idle)
+    }
+  }, [delayMs])
+  return ok
+}

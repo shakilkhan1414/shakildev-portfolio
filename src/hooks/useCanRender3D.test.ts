@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 import { media } from '../test/setup'
 import { canRender3D, useCanRender3D } from './useCanRender3D'
@@ -37,4 +37,19 @@ it('the hook starts false (SSR-safe) and settles to the capability', () => {
   withWebGL(false)
   const { result } = renderHook(() => useCanRender3D())
   expect(result.current).toBe(false)
+})
+
+it('useDeferred3D stays false until the page is loaded and idle', async () => {
+  withWebGL(true)
+  Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true })
+  vi.useFakeTimers()
+  const { useDeferred3D } = await import('./useCanRender3D')
+  expect(canRender3D()).toBe(true)
+  const { result } = renderHook(() => useDeferred3D(1000))
+  expect(result.current).toBe(false)
+  await act(() => vi.advanceTimersByTimeAsync(999))
+  expect(result.current).toBe(false)
+  await act(() => vi.advanceTimersByTimeAsync(3100))
+  expect(result.current).toBe(true)
+  vi.useRealTimers()
 })

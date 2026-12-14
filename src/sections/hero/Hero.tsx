@@ -1,21 +1,16 @@
-import { motion } from 'motion/react'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, type CSSProperties } from 'react'
 import { Icon } from '../../components/ui/Icon'
 import { profile } from '../../content'
-import { useCanRender3D } from '../../hooks/useCanRender3D'
+import { useDeferred3D } from '../../hooks/useCanRender3D'
 import { PortraitFrame } from './PortraitFrame'
 import { RotatingRole } from './RotatingRole'
 
 const HeroScene = lazy(() => import('./HeroScene'))
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
-})
+const delay = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 
 export function Hero() {
-  const can3D = useCanRender3D()
+  const can3D = useDeferred3D()
 
   return (
     <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
@@ -26,28 +21,28 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="order-2 text-center lg:order-1 lg:text-left">
-          <motion.p {...rise(0)} className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-text">
+          <p style={delay(0)} className="rise glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-text">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full rounded-full bg-green opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-green" />
             </span>
             {profile.availability}
-          </motion.p>
+          </p>
 
-          <motion.p {...rise(0.08)} className="mb-3 font-mono text-sm text-cyan">
+          <p style={delay(0.08)} className="rise mb-3 font-mono text-sm text-cyan">
             <span className="text-muted">&gt;</span> hello world, I&apos;m
-          </motion.p>
-          <motion.h1 {...rise(0.14)} className="text-5xl font-bold leading-[1.02] text-text sm:text-6xl lg:text-7xl">
+          </p>
+          <h1 style={delay(0.14)} className="rise text-5xl font-bold leading-[1.02] text-text sm:text-6xl lg:text-7xl">
             MD Shakil <span className="text-gradient">Khan</span>
-          </motion.h1>
-          <motion.p {...rise(0.22)} className="mt-5 text-xl font-medium text-text sm:text-2xl">
+          </h1>
+          <p style={delay(0.22)} className="rise mt-5 text-xl font-medium text-text sm:text-2xl">
             <RotatingRole roles={profile.roles} />
-          </motion.p>
-          <motion.p {...rise(0.3)} className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
+          </p>
+          <p style={delay(0.3)} className="rise mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
             {profile.tagline}
-          </motion.p>
+          </p>
 
-          <motion.div {...rise(0.38)} className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div style={delay(0.38)} className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-violet px-6 py-3 font-semibold text-bg shadow-[0_0_32px_-8px_rgba(34,211,238,0.8)] transition hover:brightness-110"
@@ -61,9 +56,9 @@ export function Hero() {
             <a href="#contact" className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-muted transition hover:text-text">
               Contact
             </a>
-          </motion.div>
+          </div>
 
-          <motion.ul {...rise(0.46)} className="mt-9 flex items-center justify-center gap-2 lg:justify-start">
+          <ul style={delay(0.46)} className="rise mt-9 flex items-center justify-center gap-2 lg:justify-start">
             {profile.socials.map((s) => (
               <li key={s.label}>
                 <a
@@ -76,15 +71,10 @@ export function Hero() {
                 </a>
               </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative order-1 lg:order-2"
-        >
+        <div className="pop relative order-1 lg:order-2">
           <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[150%] max-w-[760px] -translate-x-1/2 -translate-y-1/2">
             {can3D && (
               <Suspense fallback={null}>
@@ -93,7 +83,7 @@ export function Hero() {
             )}
           </div>
           <PortraitFrame />
-        </motion.div>
+        </div>
       </div>
 
       <a href="#about" aria-label="Scroll to About" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block">

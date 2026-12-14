@@ -47,8 +47,8 @@ export function Contact() {
       title={<>Let&apos;s build something <span className="text-gradient">great</span></>}
       intro="Hiring for a remote or relocation role, or have a project in mind? Send a message and I will get back to you soon."
     >
-      <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <ul className="grid content-start gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <ul className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
           {channels.map((c) => (
             <li key={c.label}>
               <a

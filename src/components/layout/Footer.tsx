@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-2 sm:items-start">
           <Logo />
           <p className="text-sm text-muted">
-            © {new Date().getFullYear()} {profile.name}. Built with React, Three.js and a lot of coffee.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}. Built with React, Three.js and a lot of coffee.
           </p>
         </div>
         <ul className="flex items-center gap-2">

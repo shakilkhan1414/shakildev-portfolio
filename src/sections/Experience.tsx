@@ -19,8 +19,8 @@ export function Experience() {
         {experience.map((j, i) => (
           <motion.li
             key={j.company}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.05 }}
             className="relative"
