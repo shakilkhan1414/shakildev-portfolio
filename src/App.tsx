@@ -5,6 +5,7 @@ import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
 import { Hero } from './sections/hero/Hero'
 import { Stats } from './sections/Stats'
+import { FeaturedWork } from './sections/work/FeaturedWork'
 
 export default function App() {
   useEffect(() => startSmoothScroll(), [])
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <Stats />
         <About />
+        <FeaturedWork />
       </main>
       <Footer />
     </>
