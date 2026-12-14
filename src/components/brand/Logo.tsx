@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 type Props = { variant?: 'mark' | 'full'; className?: string }
 
-/** Hexagon "S" mark built from code chevrons, plus the "shakildev" wordmark. */
+/** Hexagon "S" mark built from code chevrons, plus the "Shakil" wordmark. */
 export function Logo({ variant = 'full', className = '' }: Props) {
   const id = useId().replace(/:/g, '')
   return (
@@ -19,9 +19,7 @@ export function Logo({ variant = 'full', className = '' }: Props) {
         <path d="M41 21H28l-6 6.5 6 5.5h8l6 5.5-6 6.5H23" stroke={`url(#lg${id})`} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       {variant === 'full' && (
-        <span className="font-display text-xl font-semibold tracking-tight text-text">
-          shakil<span className="text-gradient">dev</span>
-        </span>
+        <span className="text-gradient font-display text-xl font-semibold tracking-tight">Shakil</span>
       )}
       <span className="sr-only">MD Shakil Khan, home</span>
     </span>

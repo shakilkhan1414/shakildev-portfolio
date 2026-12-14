@@ -53,7 +53,7 @@ const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <circle cx="930" cy="300" r="250" fill="none" stroke="url(#t)" stroke-opacity=".35" stroke-width="2"/>
   <circle cx="930" cy="300" r="282" fill="none" stroke="#22d3ee" stroke-opacity=".12" stroke-width="1" stroke-dasharray="4 10"/>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="150" y="104" fill="#e6edf7" font-size="30" font-weight="600">shakil<tspan fill="url(#t)">dev</tspan></text>
+    <text x="150" y="104" fill="url(#t)" font-size="30" font-weight="600">Shakil</text>
     <text x="72" y="270" fill="#e6edf7" font-size="74" font-weight="700" letter-spacing="-2">MD Shakil Khan</text>
     <text x="72" y="336" fill="url(#t)" font-size="40" font-weight="600">Full-Stack Software Engineer</text>
     <text x="72" y="400" fill="#94a3b8" font-size="26">Laravel · Spring Boot · React · Next.js · Flutter</text>
