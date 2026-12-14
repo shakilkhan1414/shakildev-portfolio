@@ -25,6 +25,7 @@ export const profile: Profile = {
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shakilkhan19', icon: 'linkedin' },
     { label: 'GitHub', href: 'https://github.com/shakilkhan1414', icon: 'github' },
+    { label: 'Facebook', href: 'https://www.facebook.com/shakil.khan.1414/', icon: 'facebook' },
     { label: 'Fiverr', href: 'https://www.fiverr.com/shakil_khan_19', icon: 'fiverr' },
     { label: 'Email', href: 'mailto:khan.shakil.1414@gmail.com', icon: 'mail' },
   ],
@@ -40,10 +41,10 @@ export const stats: Stat[] = [
 
 export const navItems = [
   { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Work' },
   { id: 'open-source', label: 'Open source' },
   { id: 'experience', label: 'Experience' },
-  { id: 'stack', label: 'Stack' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -54,8 +55,6 @@ export const featured: CaseStudy[] = [
     client: 'Square Pharmaceuticals PLC',
     role: 'Software Engineer · CraftCode AI Limited',
     summary: 'A full-scale e-commerce platform for medicine, natural products, devices and crop care, on the web and in both app stores.',
-    problem:
-      "One of Bangladesh's largest pharmaceutical companies needed customers to order regular medicines and health products online, on any device.",
     built: [
       'Laravel web platform at shc100.squaregroup.com',
       'Flutter mobile apps published on Google Play and the Apple App Store',
@@ -74,8 +73,6 @@ export const featured: CaseStudy[] = [
     client: 'CraftCode AI Limited',
     role: 'Full-stack engineer · CraftCode AI Limited',
     summary: 'An industrial IoT energy and environmental monitoring platform with live sensor dashboards and remote equipment control.',
-    problem:
-      'Factories and greenhouses needed one place to watch energy use and environmental conditions, control equipment remotely and stay compliant.',
     built: [
       'Laravel REST API with JWT authentication, device synchronization and telemetry processing',
       'React + TypeScript dashboard with live gauges, energy analytics and a water & nutrient system view',
@@ -94,7 +91,6 @@ export const featured: CaseStudy[] = [
     client: 'CraftCode AI Limited',
     role: 'Full-stack owner · CraftCode AI Limited',
     summary: 'A recruitment platform with AI-assisted candidate screening, explained fit scores and duplicate detection.',
-    problem: 'HR teams needed one place to manage openings and screen candidates quickly.',
     built: [
       'Microservices backend in Spring Boot',
       'Responsive React frontend for jobs, candidates and screening',
@@ -113,7 +109,6 @@ export const featured: CaseStudy[] = [
     client: 'Personal product',
     role: 'Full-stack developer',
     summary: 'A student marketplace to buy, sell and swap textbooks, with exchange matching and a multi-vendor shop.',
-    problem: 'Students overpay for textbooks they only need for one semester, while used copies sit unused.',
     built: [
       'Laravel 12 REST API with JWT authentication and an admin panel',
       'React 19 frontend with a marketplace, a multi-vendor shop and Google sign-in',

@@ -31,9 +31,29 @@ it('shows name, CTAs and portrait without loading the 3D scene when 3D is not al
   expect(screen.queryByTestId('hero-scene')).toBeNull()
 })
 
+it('greets with a capitalised "Hello world" and paints the full name with the animated gradient', () => {
+  render(<Hero />)
+  expect(screen.getByText(/Hello world, I'm/)).toBeInTheDocument()
+  expect(screen.queryByText(/hello world, I'm/)).toBeNull()
+  const name = screen.getByRole('heading', { level: 1 }).querySelector('.text-gradient-animated')
+  expect(name).toHaveTextContent('MD Shakil Khan')
+})
+
+it('labels each floating tech chip with its logo', () => {
+  const { container } = render(<Hero />)
+  const chips = container.querySelectorAll('[data-chip]')
+  expect(chips.length).toBeGreaterThanOrEqual(4)
+  chips.forEach((c) => expect(c.querySelector('svg')).not.toBeNull())
+})
+
 it('lazy-loads the 3D scene when the device can render it', async () => {
   state.can3D = true
   render(<Hero />)
   expect(await screen.findByTestId('hero-scene')).toBeInTheDocument()
   expect(state.sceneLoaded).toBe(1)
+})
+
+it('links Facebook alongside the other social profiles', () => {
+  render(<Hero />)
+  expect(screen.getByRole('link', { name: /facebook/i })).toHaveAttribute('href', 'https://www.facebook.com/shakil.khan.1414/')
 })

@@ -10,7 +10,7 @@ export function FeaturedWork() {
       title={<>Applications I&apos;ve <span className="text-gradient">shipped</span></>}
       intro="A few of the platforms I've designed, built and shipped, from a 300K-user pharma e-commerce platform to industrial IoT."
     >
-      <div className="grid gap-28 md:gap-36">
+      <div className="grid gap-20 md:gap-24">
         {featured.map((s, i) => (
           <CaseStudyCard key={s.slug} study={s} index={i} />
         ))}

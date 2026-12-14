@@ -70,3 +70,15 @@ it('uses a non-autofillable honeypot field', () => {
   expect(hp).not.toBeNull()
   expect(screen.getByLabelText('Leave this empty')).toBe(hp)
 })
+
+it('lists GitHub among the contact channels', () => {
+  render(<Contact />)
+  expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/shakilkhan1414')
+})
+
+it('lists Facebook among the contact channels', () => {
+  render(<Contact />)
+  const fb = screen.getByRole('link', { name: /facebook/i })
+  expect(fb).toHaveAttribute('href', 'https://www.facebook.com/shakil.khan.1414/')
+  expect(fb).toHaveAttribute('rel', expect.stringContaining('noopener'))
+})

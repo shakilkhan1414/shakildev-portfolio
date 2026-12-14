@@ -37,6 +37,15 @@ it('shows 9 at first and the rest after "Show more"', () => {
   expect(cards()).toHaveLength(12)
 })
 
+it('includes the shipped applications by default, linking to the live site or else to the case study', () => {
+  render(<ClientSites />)
+  expect(screen.getByRole('link', { name: /shc100/i })).toHaveAttribute('href', 'https://shc100.squaregroup.com')
+  const gg = screen.getByRole('link', { name: /green guard ai/i })
+  expect(gg).toHaveAttribute('href', '#case-green-guard-ai')
+  expect(gg).not.toHaveAttribute('target')
+  expect(screen.getByRole('button', { name: 'applications' })).toBeInTheDocument()
+})
+
 it('renders nothing when no site is live', () => {
   const { container } = render(<ClientSites sites={[]} />)
   expect(container).toBeEmptyDOMElement()

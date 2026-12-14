@@ -3,6 +3,7 @@ import code from 'bootstrap-icons/icons/code-slash.svg?raw'
 import download from 'bootstrap-icons/icons/download.svg?raw'
 import mail from 'bootstrap-icons/icons/envelope-at.svg?raw'
 import external from 'bootstrap-icons/icons/box-arrow-up-right.svg?raw'
+import facebook from 'bootstrap-icons/icons/facebook.svg?raw'
 import geo from 'bootstrap-icons/icons/geo-alt.svg?raw'
 import github from 'bootstrap-icons/icons/github.svg?raw'
 import linkedin from 'bootstrap-icons/icons/linkedin.svg?raw'
@@ -14,7 +15,7 @@ import whatsapp from 'bootstrap-icons/icons/whatsapp.svg?raw'
 import close from 'bootstrap-icons/icons/x-lg.svg?raw'
 const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><text x="8" y="13.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-.6">fi</text></svg>`
 
-const icons = { arrowUpRight, code, download, mail, external, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
+const icons = { arrowUpRight, code, download, mail, external, facebook, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
 export type IconName = keyof typeof icons
 
 /** Inline SVG icon (Bootstrap Icons, MIT; Fiverr as an "fi" glyph). Decorative unless `label` is given. */

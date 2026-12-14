@@ -31,3 +31,10 @@ Object.defineProperty(window, 'IntersectionObserver', { writable: true, value: I
 Object.defineProperty(globalThis, 'IntersectionObserver', { writable: true, value: IO })
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 afterEach(() => { media.reducedMotion = false })
+
+class RO {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+Object.defineProperty(globalThis, 'ResizeObserver', { writable: true, value: RO })

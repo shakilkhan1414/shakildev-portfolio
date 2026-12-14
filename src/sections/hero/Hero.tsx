@@ -31,10 +31,10 @@ export function Hero() {
           </p>
 
           <p style={delay(0.08)} className="rise mb-3 font-mono text-sm text-cyan">
-            <span className="text-muted">&gt;</span> hello world, I&apos;m
+            <span className="text-muted">&gt;</span> Hello world, I&apos;m
           </p>
-          <h1 style={delay(0.14)} className="rise text-5xl font-bold leading-[1.02] text-text sm:text-6xl lg:text-7xl">
-            MD Shakil <span className="text-gradient">Khan</span>
+          <h1 style={delay(0.14)} className="rise text-5xl font-bold leading-[1.08] text-text sm:text-6xl lg:text-7xl">
+            <span className="text-gradient-animated">MD Shakil Khan</span>
           </h1>
           <p style={delay(0.22)} className="rise mt-5 text-xl font-medium text-text sm:text-2xl">
             <RotatingRole roles={profile.roles} />
@@ -54,8 +54,12 @@ export function Hero() {
             <a href={profile.cvUrl} download className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-text transition hover:border-cyan/50">
               <Icon name="download" /> Download CV
             </a>
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-muted transition hover:text-text">
-              Contact
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-full border border-violet/40 bg-violet/[0.06] px-6 py-3 font-semibold text-text transition hover:border-violet hover:bg-violet/15 hover:shadow-[0_0_28px_-8px_rgba(167,139,250,0.9)]"
+            >
+              <Icon name="send" className="size-4 text-violet transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              Contact me
             </a>
           </div>
 

@@ -1,33 +1,75 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, type Variants } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
 
-export function RotatingRole({ roles, interval = 2800 }: { roles: string[]; interval?: number }) {
-  const [i, setI] = useState(0)
+const ease = [0.22, 1, 0.36, 1] as const
+
+const word: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.028 } },
+  exit: { transition: { staggerChildren: 0.012 } },
+}
+const letter: Variants = {
+  hidden: { opacity: 0, y: '0.55em', filter: 'blur(8px)' },
+  show: { opacity: 1, y: '0em', filter: 'blur(0px)', transition: { duration: 0.55, ease } },
+  exit: { opacity: 0, y: '-0.45em', filter: 'blur(6px)', transition: { duration: 0.3, ease: 'easeIn' } },
+}
+
+/**
+ * Role headline: each role sweeps in letter by letter (rise + de-blur), the old one drifts up and out,
+ * and a thin bar fills while a role is shown, hinting that the next one is coming. The line reserves
+ * the size of the longest role, so nothing below it ever moves.
+ */
+export function RotatingRole({ roles, interval = 3200 }: { roles: string[]; interval?: number }) {
   const reduced = useReducedMotionPref()
+  const [i, setI] = useState(0)
+  const animate = !reduced && roles.length > 1
+
   useEffect(() => {
-    if (reduced || roles.length < 2) return
+    if (!animate) return
     const t = setInterval(() => setI((n) => (n + 1) % roles.length), interval)
     return () => clearInterval(t)
-  }, [reduced, roles.length, interval])
+  }, [animate, roles.length, interval])
+
+  const longest = roles.reduce((a, b) => (b.length > a.length ? b : a), '')
+  const role = roles[i] ?? ''
 
   return (
     <>
-    <span className="sr-only">{roles.join(', ')}</span>
-    <span className="relative inline-grid h-[1.25em] overflow-hidden align-bottom" aria-hidden="true">
-      <AnimatePresence initial={false}>
-        <motion.span
-          key={roles[i]}
-          initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
-          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="text-gradient col-start-1 row-start-1 whitespace-nowrap"
-        >
-          {roles[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
+      <span className="sr-only">{roles.join(', ')}</span>
+      <span aria-hidden="true" className="relative inline-grid align-top">
+        <span data-spacer className="invisible col-start-1 row-start-1 whitespace-pre">
+          {longest}
+        </span>
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={role}
+            data-role={role}
+            variants={word}
+            initial="hidden"
+            animate="show"
+            exit="exit"
+            className="col-start-1 row-start-1 whitespace-pre text-center lg:text-left"
+          >
+            {[...role].map((ch, k) => (
+              <motion.span key={k} variants={letter} className="text-gradient inline-block whitespace-pre">
+                {ch}
+              </motion.span>
+            ))}
+          </motion.span>
+        </AnimatePresence>
+        {animate && (
+          <span className="pointer-events-none absolute -bottom-2 left-1/2 h-[2px] w-16 -translate-x-1/2 overflow-hidden rounded-full bg-white/10 lg:left-0 lg:translate-x-0">
+            <motion.span
+              key={i}
+              className="block h-full origin-left rounded-full bg-gradient-to-r from-cyan via-violet to-pink"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: interval / 1000, ease: 'linear' }}
+            />
+          </span>
+        )}
+      </span>
     </>
   )
 }

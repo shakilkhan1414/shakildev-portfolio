@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { Suspense, useEffect, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
@@ -7,6 +8,7 @@ import { About } from './sections/About'
 import { ClientSites } from './sections/ClientSites'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
+import { Fiverr } from './sections/Fiverr'
 import { Hero } from './sections/hero/Hero'
 import { OpenSource } from './sections/OpenSource'
 import { Stats } from './sections/Stats'
@@ -26,7 +28,7 @@ export default function App() {
     return startSmoothScroll()
   }, [])
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>
@@ -35,14 +37,15 @@ export default function App() {
         <Island><Hero /></Island>
         <Island><Stats /></Island>
         <Island><About /></Island>
+        <Island><TechStack /></Island>
         <Island><FeaturedWork /></Island>
         <Island><OpenSource /></Island>
         <Island><ClientSites /></Island>
+        <Island><Fiverr /></Island>
         <Island><Experience /></Island>
-        <Island><TechStack /></Island>
         <Island><Contact /></Island>
       </main>
       <Island><Footer /></Island>
-    </>
+    </MotionConfig>
   )
 }

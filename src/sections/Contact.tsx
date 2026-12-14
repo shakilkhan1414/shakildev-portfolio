@@ -12,6 +12,8 @@ const channels: { icon: IconName; label: string; value: string; href: string }[]
   { icon: 'mail', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { icon: 'phone', label: 'Phone', value: profile.phone, href: `tel:${profile.phone}` },
   { icon: 'linkedin', label: 'LinkedIn', value: 'in/shakilkhan19', href: 'https://www.linkedin.com/in/shakilkhan19' },
+  { icon: 'github', label: 'GitHub', value: 'shakilkhan1414', href: 'https://github.com/shakilkhan1414' },
+  { icon: 'facebook', label: 'Facebook', value: 'shakil.khan.1414', href: 'https://www.facebook.com/shakil.khan.1414/' },
   { icon: 'fiverr', label: 'Fiverr', value: 'shakil_khan_19', href: 'https://www.fiverr.com/shakil_khan_19' },
 ]
 

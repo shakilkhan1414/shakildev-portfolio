@@ -30,12 +30,36 @@
   :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
   img { max-width: 100%; height: auto; }
+  /* Tailwind v4 dropped the pointer cursor on buttons; bring it back everywhere. */
+  button, [role='button'], summary, select, label[for] { cursor: pointer; }
+  button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+}
+
+/* Custom scrollbar. Chromium/Safari use the gradient thumb below; setting scrollbar-color there would
+   switch Chromium to the plain standard scrollbar, so the standard properties are applied to Firefox only. */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-bg);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-cyan), var(--color-violet) 55%, var(--color-pink));
+}
+::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+::-webkit-scrollbar-corner { background: var(--color-bg); }
+@supports (-moz-appearance: none) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-violet) var(--color-bg); }
 }
 
 @layer utilities {
   .text-gradient {
     background: linear-gradient(100deg, var(--color-cyan), var(--color-violet) 55%, var(--color-pink));
     -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .text-gradient-animated {
+    background: linear-gradient(100deg, #fff 0%, var(--color-cyan) 22%, var(--color-violet) 45%, var(--color-pink) 62%, var(--color-cyan) 82%, #fff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: gradient-pan 7s ease-in-out infinite alternate;
   }
   .glass {
     background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
@@ -57,6 +81,7 @@
 
 /* Hero entrance runs in CSS so the prerendered hero paints before JavaScript loads. */
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes gradient-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
 .pop { animation: pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }

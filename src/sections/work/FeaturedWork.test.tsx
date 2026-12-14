@@ -18,6 +18,12 @@ it('renders the four case studies in order with stack chips and described screen
   })
 })
 
+it('keeps each case study compact and addressable by anchor', () => {
+  render(<FeaturedWork />)
+  expect(screen.queryByText(/the problem/i)).toBeNull()
+  for (const s of featured) expect(document.getElementById(`case-${s.slug}`)).not.toBeNull()
+})
+
 it('opens external project links in a new tab safely', () => {
   render(<FeaturedWork />)
   const live = screen.getByRole('link', { name: /live site/i })

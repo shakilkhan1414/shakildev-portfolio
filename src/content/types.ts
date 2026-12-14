@@ -1,6 +1,6 @@
 export type Img = { src: string; w: number; h: number; alt: string }
 export type Link = { label: string; href: string }
-export type Social = { label: string; href: string; icon: 'linkedin' | 'github' | 'fiverr' | 'mail' }
+export type Social = { label: string; href: string; icon: 'linkedin' | 'github' | 'facebook' | 'fiverr' | 'mail' }
 
 export type Profile = {
   name: string
@@ -26,7 +26,6 @@ export type CaseStudy = {
   period?: string
   role: string
   summary: string
-  problem: string
   built: string[]
   impact: string[]
   stack: string[]
@@ -51,4 +50,5 @@ export type Edu = { degree: string; school: string; period: string; detail?: str
 export type Cert = { title: string; issuer: string; year: string }
 export type SkillGroup = { group: string; items: string[] }
 
-export type ClientSite = { id: string; name: string; url: string; image: Img; tags: string[] }
+/** `url` is an external site, or an in-page anchor (`#case-…`) for applications without a public site. */
+export type ClientSite = { id: string; name: string; url: string; image: Img; tags: string[]; kind?: 'app' | 'site' }

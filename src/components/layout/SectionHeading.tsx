@@ -10,7 +10,7 @@ export function SectionHeading({ id, kicker, title, intro }: Props) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-12 max-w-2xl md:mb-16"
+      className="mb-10 max-w-2xl md:mb-12"
     >
       {kicker && (
         <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-cyan">

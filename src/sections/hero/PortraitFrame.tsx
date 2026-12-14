@@ -1,12 +1,15 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { PointerEvent } from 'react'
+import { TechLogo } from '../../components/ui/TechLogo'
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
 
 const chips = [
-  { label: 'Laravel', cls: 'left-[-6%] top-[18%]', delay: 0 },
-  { label: 'React', cls: 'right-[-4%] top-[10%]', delay: 0.8 },
-  { label: 'Spring Boot', cls: 'right-[-10%] top-[58%]', delay: 1.6 },
-  { label: 'Flutter', cls: 'left-[-8%] top-[66%]', delay: 2.4 },
+  { label: 'Laravel', cls: 'left-[-6%] top-[14%]', delay: 0 },
+  { label: 'React', cls: 'right-[-4%] top-[8%]', delay: 0.8 },
+  { label: 'Next.js', cls: 'left-[-16%] top-[42%]', delay: 1.2 },
+  { label: 'TypeScript', cls: 'right-[-16%] top-[34%]', delay: 2 },
+  { label: 'Spring Boot', cls: 'right-[-10%] top-[62%]', delay: 1.6 },
+  { label: 'Flutter', cls: 'left-[-8%] top-[70%]', delay: 2.4 },
 ]
 
 /** Cut-out portrait that "pops" out of a holographic ring: one copy clipped to the circle, one to the area above its centre. */
@@ -77,12 +80,15 @@ export function PortraitFrame() {
         {chips.map((c) => (
           <motion.span
             key={c.label}
-            className={`glass absolute z-10 hidden rounded-full px-3 py-1.5 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] sm:inline-flex ${c.cls}`}
+            data-chip
+            className={`glass absolute z-10 hidden items-center gap-1.5 rounded-full py-1.5 pl-2 pr-3 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] sm:inline-flex ${c.cls}`}
             style={{ z: 60 }}
             animate={reduced ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: c.delay }}
           >
-            <span className="mr-1.5 text-cyan">◆</span>
+            <span className="grid size-5 place-items-center rounded-full bg-white/[0.06]">
+              <TechLogo name={c.label} className="size-3.5" />
+            </span>
             {c.label}
           </motion.span>
         ))}
