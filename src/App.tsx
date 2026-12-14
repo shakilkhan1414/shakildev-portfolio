@@ -4,6 +4,8 @@ import { Navbar } from './components/layout/Navbar'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
 import { Hero } from './sections/hero/Hero'
+import { ClientSites } from './sections/ClientSites'
+import { OpenSource } from './sections/OpenSource'
 import { Stats } from './sections/Stats'
 import { FeaturedWork } from './sections/work/FeaturedWork'
 
@@ -20,6 +22,8 @@ export default function App() {
         <Stats />
         <About />
         <FeaturedWork />
+        <OpenSource />
+        <ClientSites />
       </main>
       <Footer />
     </>
