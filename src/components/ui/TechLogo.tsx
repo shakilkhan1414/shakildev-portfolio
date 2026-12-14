@@ -1,0 +1,34 @@
+import * as si from 'simple-icons'
+
+type SimpleIcon = { path: string; hex: string; title: string }
+const map: Record<string, string> = {
+  Laravel: 'siLaravel', PHP: 'siPhp', 'Spring Boot': 'siSpringboot', Java: 'siOpenjdk', JWT: 'siJsonwebtokens',
+  React: 'siReact', 'Next.js': 'siNextdotjs', 'Vue.js': 'siVuedotjs', TypeScript: 'siTypescript', JavaScript: 'siJavascript',
+  'Tailwind CSS': 'siTailwindcss', Bootstrap: 'siBootstrap', HTML5: 'siHtml5', CSS3: 'siCss', Flutter: 'siFlutter', Dart: 'siDart',
+  Firebase: 'siFirebase', MySQL: 'siMysql', PostgreSQL: 'siPostgresql', MongoDB: 'siMongodb', Redis: 'siRedis', Docker: 'siDocker',
+  Linux: 'siLinux', Git: 'siGit', GitHub: 'siGithub', Postman: 'siPostman', WordPress: 'siWordpress', 'Claude Code': 'siClaude', Ollama: 'siOllama',
+}
+
+function readable(hex: string) {
+  const n = parseInt(hex, 16)
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
+  return lum < 0.32 ? '#e6edf7' : `#${hex}`
+}
+
+/** Brand logo from Simple Icons (CC0), or a monogram when none exists. */
+export function TechLogo({ name, className = 'size-6' }: { name: string; className?: string }) {
+  const icon = (si as unknown as Record<string, SimpleIcon | undefined>)[map[name] ?? '']
+  if (!icon) {
+    const mono = name.replace(/[^A-Za-z ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+    return (
+      <span aria-hidden="true" className={`grid place-items-center rounded-md bg-gradient-to-br from-cyan/30 to-violet/30 font-mono text-[10px] font-bold text-text ${className}`}>
+        {mono}
+      </span>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill={readable(icon.hex)}>
+      <path d={icon.path} />
+    </svg>
+  )
+}
