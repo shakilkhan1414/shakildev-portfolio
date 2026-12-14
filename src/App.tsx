@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { startSmoothScroll } from './lib/smoothScroll'
+import { About } from './sections/About'
 import { Hero } from './sections/hero/Hero'
+import { Stats } from './sections/Stats'
 
 export default function App() {
   useEffect(() => startSmoothScroll(), [])
@@ -14,6 +16,8 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Stats />
+        <About />
       </main>
       <Footer />
     </>
