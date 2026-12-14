@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-ssr/
+.superpowers/
+*.log
+test-results/
+playwright-report/
+*.zip
