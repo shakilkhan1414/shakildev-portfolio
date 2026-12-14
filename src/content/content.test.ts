@@ -5,7 +5,7 @@ import { experience, featured, navItems, repos, stats } from './index'
 
 const FORBIDDEN = ['CraftCode AG', '150+', '15 countries', '50,000', '60,000',
   // claims the CV and screenshots do not support
-  'Deployed for sites', 'spending days reading CVs', 'used by real people', 'clean history']
+  'Deployed for sites', 'spending days reading CVs', 'used by real people', 'clean history', 'Rajshahi']
 const TEXT_EXT = new Set(['.ts', '.tsx', '.mjs', '.css', '.html', '.json', '.php', '.txt', '.xml', '.svg', '.webmanifest'])
 
 function textFiles(dir: string): string[] {

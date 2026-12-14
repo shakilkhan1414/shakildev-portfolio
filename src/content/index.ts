@@ -114,7 +114,7 @@ export const featured: CaseStudy[] = [
       'React 19 frontend with a marketplace, a multi-vendor shop and Google sign-in',
       '2-way and 3-way book exchange matching between students',
     ],
-    impact: ['Live in a pilot in Rajshahi', 'Open source on GitHub'],
+    impact: ['Live in a university pilot', 'Open source on GitHub'],
     stack: ['Laravel', 'React', 'Tailwind CSS', 'MySQL', 'JWT'],
     image: work('bookmate', 'BookMate home page: buy, sell or exchange your textbooks'),
     device: 'browser',
