@@ -12,14 +12,12 @@ import send from 'bootstrap-icons/icons/send.svg?raw'
 import stars from 'bootstrap-icons/icons/stars.svg?raw'
 import whatsapp from 'bootstrap-icons/icons/whatsapp.svg?raw'
 import close from 'bootstrap-icons/icons/x-lg.svg?raw'
-import { siFiverr } from 'simple-icons'
-
-const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${siFiverr.path}"/></svg>`
+const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><text x="8" y="13.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-.6">fi</text></svg>`
 
 const icons = { arrowUpRight, code, download, mail, external, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
 export type IconName = keyof typeof icons
 
-/** Inline SVG icon (Bootstrap Icons, MIT; Fiverr from Simple Icons, CC0). Decorative unless `label` is given. */
+/** Inline SVG icon (Bootstrap Icons, MIT; Fiverr as an "fi" glyph). Decorative unless `label` is given. */
 export function Icon({ name, className = 'size-4', label }: { name: IconName; className?: string; label?: string }) {
   const svg = icons[name].replace('<svg ', '<svg width="100%" height="100%" ')
   return (

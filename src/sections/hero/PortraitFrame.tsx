@@ -1,0 +1,92 @@
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import type { PointerEvent } from 'react'
+import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
+
+const chips = [
+  { label: 'Laravel', cls: 'left-[-6%] top-[18%]', delay: 0 },
+  { label: 'React', cls: 'right-[-4%] top-[10%]', delay: 0.8 },
+  { label: 'Spring Boot', cls: 'right-[-10%] top-[58%]', delay: 1.6 },
+  { label: 'Flutter', cls: 'left-[-8%] top-[66%]', delay: 2.4 },
+]
+
+/** Cut-out portrait that "pops" out of a holographic ring: one copy clipped to the circle, one to the area above its centre. */
+export function PortraitFrame() {
+  const reduced = useReducedMotionPref()
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 14 })
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 14 })
+
+  function onMove(e: PointerEvent<HTMLDivElement>) {
+    if (reduced || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set((e.clientX - r.left) / r.width - 0.5)
+    my.set((e.clientY - r.top) / r.height - 0.5)
+  }
+
+  const img = (style: string) => (
+    <img
+      src="/img/portrait/portrait-cutout-800.webp"
+      srcSet="/img/portrait/portrait-cutout-400.webp 400w, /img/portrait/portrait-cutout-800.webp 800w"
+      sizes="(min-width: 1024px) 440px, 78vw"
+      width={800}
+      height={745}
+      alt=""
+      aria-hidden="true"
+      fetchPriority="high"
+      className={`absolute bottom-0 left-1/2 w-[122%] max-w-none -translate-x-1/2 select-none ${style}`}
+      draggable={false}
+    />
+  )
+
+  return (
+    <div
+      className="relative mx-auto aspect-square w-[78vw] max-w-[440px] [perspective:1000px]"
+      onPointerMove={onMove}
+      onPointerLeave={() => {
+        mx.set(0)
+        my.set(0)
+      }}
+    >
+      <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative size-full">
+        {/* rotating holographic ring */}
+        <div className="absolute inset-0 rounded-full p-[2px] [background:conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)] motion-safe:animate-[spin_9s_linear_infinite]">
+          <div className="size-full rounded-full bg-bg" />
+        </div>
+        <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_50%_35%,#16386a_0%,#0b1430_55%,#070b18_100%)] shadow-[inset_0_0_60px_rgba(34,211,238,0.18),0_0_80px_-10px_rgba(167,139,250,0.45)]" />
+        <div className="absolute inset-[3%] overflow-hidden rounded-full opacity-40 [background:repeating-linear-gradient(0deg,rgba(34,211,238,0.08)_0_1px,transparent_1px_4px)]" />
+        {/* pop-out: one element masked to (circle) ∪ (everything above the circle centre); head breaks out of the ring */}
+        <div
+          className="absolute inset-x-[3%] bottom-[3%] top-[-17%]"
+          style={{
+            transform: 'translateZ(30px)',
+            maskImage: 'radial-gradient(50% 41.2% at 50% 58.8%, #000 99.5%, transparent 100%), linear-gradient(#000, #000)',
+            maskSize: '100% 100%, 100% 58.8%',
+            maskRepeat: 'no-repeat',
+            maskPosition: 'center, top',
+            WebkitMaskImage: 'radial-gradient(50% 41.2% at 50% 58.8%, #000 99.5%, transparent 100%), linear-gradient(#000, #000)',
+            WebkitMaskSize: '100% 100%, 100% 58.8%',
+            WebkitMaskRepeat: 'no-repeat',
+            WebkitMaskPosition: 'center, top',
+          }}
+        >
+          {img('')}
+        </div>
+        <span role="img" aria-label="Portrait of MD Shakil Khan" className="absolute inset-0" />
+
+        {chips.map((c) => (
+          <motion.span
+            key={c.label}
+            className={`glass absolute z-10 hidden rounded-full px-3 py-1.5 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] sm:inline-flex ${c.cls}`}
+            style={{ z: 60 }}
+            animate={reduced ? undefined : { y: [0, -10, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: c.delay }}
+          >
+            <span className="mr-1.5 text-cyan">◆</span>
+            {c.label}
+          </motion.span>
+        ))}
+      </motion.div>
+    </div>
+  )
+}
