@@ -1,0 +1,34 @@
+import arrowUpRight from 'bootstrap-icons/icons/arrow-up-right.svg?raw'
+import code from 'bootstrap-icons/icons/code-slash.svg?raw'
+import download from 'bootstrap-icons/icons/download.svg?raw'
+import mail from 'bootstrap-icons/icons/envelope-at.svg?raw'
+import external from 'bootstrap-icons/icons/box-arrow-up-right.svg?raw'
+import geo from 'bootstrap-icons/icons/geo-alt.svg?raw'
+import github from 'bootstrap-icons/icons/github.svg?raw'
+import linkedin from 'bootstrap-icons/icons/linkedin.svg?raw'
+import menu from 'bootstrap-icons/icons/list.svg?raw'
+import phone from 'bootstrap-icons/icons/telephone.svg?raw'
+import send from 'bootstrap-icons/icons/send.svg?raw'
+import stars from 'bootstrap-icons/icons/stars.svg?raw'
+import whatsapp from 'bootstrap-icons/icons/whatsapp.svg?raw'
+import close from 'bootstrap-icons/icons/x-lg.svg?raw'
+import { siFiverr } from 'simple-icons'
+
+const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="${siFiverr.path}"/></svg>`
+
+const icons = { arrowUpRight, code, download, mail, external, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
+export type IconName = keyof typeof icons
+
+/** Inline SVG icon (Bootstrap Icons, MIT; Fiverr from Simple Icons, CC0). Decorative unless `label` is given. */
+export function Icon({ name, className = 'size-4', label }: { name: IconName; className?: string; label?: string }) {
+  const svg = icons[name].replace('<svg ', '<svg width="100%" height="100%" ')
+  return (
+    <span
+      className={`inline-block shrink-0 ${className}`}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  )
+}

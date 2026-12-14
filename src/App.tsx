@@ -1,9 +1,20 @@
-import { profile } from './content'
+import { useEffect } from 'react'
+import { Footer } from './components/layout/Footer'
+import { Navbar } from './components/layout/Navbar'
+import { startSmoothScroll } from './lib/smoothScroll'
 
 export default function App() {
+  useEffect(() => startSmoothScroll(), [])
   return (
-    <main className="grid min-h-dvh place-items-center">
-      <h1 className="text-gradient text-5xl font-bold">{profile.name}</h1>
-    </main>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2 focus:text-bg">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
+        <div id="top" />
+      </main>
+      <Footer />
+    </>
   )
 }

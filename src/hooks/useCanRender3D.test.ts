@@ -1,0 +1,40 @@
+import { renderHook } from '@testing-library/react'
+import { afterEach, vi } from 'vitest'
+import { media } from '../test/setup'
+import { canRender3D, useCanRender3D } from './useCanRender3D'
+
+const realGetContext = HTMLCanvasElement.prototype.getContext
+afterEach(() => { HTMLCanvasElement.prototype.getContext = realGetContext })
+
+function withWebGL(available: boolean) {
+  HTMLCanvasElement.prototype.getContext = vi.fn(() => (available ? ({} as RenderingContext) : null)) as never
+}
+
+it('is false when the user prefers reduced motion', () => {
+  withWebGL(true)
+  media.reducedMotion = true
+  expect(canRender3D()).toBe(false)
+})
+
+it('is false when WebGL is unavailable', () => {
+  withWebGL(false)
+  expect(canRender3D()).toBe(false)
+})
+
+it('is true with WebGL, motion allowed and enough cores', () => {
+  withWebGL(true)
+  Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8, configurable: true })
+  expect(canRender3D()).toBe(true)
+})
+
+it('is false on 2-core devices', () => {
+  withWebGL(true)
+  Object.defineProperty(navigator, 'hardwareConcurrency', { value: 2, configurable: true })
+  expect(canRender3D()).toBe(false)
+})
+
+it('the hook starts false (SSR-safe) and settles to the capability', () => {
+  withWebGL(false)
+  const { result } = renderHook(() => useCanRender3D())
+  expect(result.current).toBe(false)
+})

@@ -1,6 +1,6 @@
 export type Img = { src: string; w: number; h: number; alt: string }
 export type Link = { label: string; href: string }
-export type Social = { label: string; href: string; icon: 'linkedin' | 'github' | 'fiverr' | 'facebook' | 'mail' }
+export type Social = { label: string; href: string; icon: 'linkedin' | 'github' | 'fiverr' | 'mail' }
 
 export type Profile = {
   name: string
