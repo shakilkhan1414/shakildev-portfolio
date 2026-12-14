@@ -65,7 +65,7 @@ Shakil asked for a full overhaul, "top to bottom": new logo, favicon, and an edi
 
 ## Brand
 - **New logo:**
-  - an SVG monogram mark plus a "shakil.dev" style wordmark;
+  - an SVG monogram mark plus a "shakildev" wordmark;
   - cyan → violet gradient on deep navy;
   - readable at 16 px.
 - **Favicon set:** svg, ico, 180 px apple-touch, 192/512 px manifest icons.
