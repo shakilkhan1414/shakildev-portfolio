@@ -63,7 +63,7 @@ const bg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <text x="72" y="580" fill="#94a3b8" font-size="22">shakildev.com</text>
   </g>
 </svg>`
-const portrait = await sharp(pub('img/portrait/portrait-cutout-1200.png')).resize({ height: 560 }).toBuffer()
+const portrait = await sharp(join(root, 'assets/portrait-cutout-1200.png')).resize({ height: 560 }).toBuffer()
 const pm = await sharp(portrait).metadata()
 const logo = await png(mark, 64)
 const composed = await sharp(Buffer.from(bg))

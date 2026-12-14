@@ -49,7 +49,7 @@ for (const w of [800, 400]) {
   const info = await sharp(trimmed).resize({ width: w }).webp({ quality: 88, alphaQuality: 95 }).toFile(out(`portrait-cutout-${w}.webp`))
   console.log(`portrait-cutout-${w}.webp ${info.width}x${info.height}`)
 }
-await sharp(trimmed).resize({ width: 1200 }).png().toFile(out('portrait-cutout-1200.png'))
+await sharp(trimmed).resize({ width: 1200 }).png().toFile(join(root, 'assets/portrait-cutout-1200.png'))
 
 // Square version on the brand background for About and the OG image.
 const sq = 800
