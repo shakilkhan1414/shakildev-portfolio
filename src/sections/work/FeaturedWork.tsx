@@ -7,7 +7,7 @@ export function FeaturedWork() {
     <Section
       id="work"
       kicker="Featured work"
-      title={<>Applications used by <span className="text-gradient">real people</span></>}
+      title={<>Applications I&apos;ve <span className="text-gradient">shipped</span></>}
       intro="A few of the platforms I've designed, built and shipped, from a 300K-user pharma e-commerce platform to industrial IoT."
     >
       <div className="grid gap-28 md:gap-36">

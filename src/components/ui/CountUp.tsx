@@ -8,14 +8,13 @@ export function CountUp({ to, suffix = '', duration = 1.8 }: { to: number; suffi
   const inView = useInView(ref, { once: true, margin: '-60px' })
   const reduced = useReducedMotionPref()
   const [value, setValue] = useState(to)
-  const [started, setStarted] = useState(false)
 
   useEffect(() => {
-    if (reduced || !inView || started) return
-    setStarted(true)
+    // useInView({ once: true }) never flips back, so this runs once; StrictMode re-runs restart it cleanly.
+    if (reduced || !inView) return
     const controls = animate(0, to, { duration, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setValue(Math.round(v)) })
     return () => controls.stop()
-  }, [reduced, inView, started, to, duration])
+  }, [reduced, inView, to, duration])
 
   return (
     <span ref={ref} className="tabular-nums">

@@ -9,7 +9,7 @@ export function OpenSource() {
       id="open-source"
       kicker="Open source"
       title={<>Code you can <span className="text-gradient">read</span></>}
-      intro="Full-stack projects on GitHub, each with a documented architecture, setup guide and clean history."
+      intro="Full-stack projects on GitHub, each with a documented architecture and setup guide."
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {repos.map((r, i) => (

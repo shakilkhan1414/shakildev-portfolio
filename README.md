@@ -42,9 +42,11 @@ The CV served at `/cv/MD_Shakil_Khan_CV.pdf` is exported from `MD_Shakil_Khan_CV
 
 1. Run `npm run package`.
 2. In cPanel, back up the current WordPress site: the files and the database.
-3. Move the old WordPress files from `public_html` into a folder such as `public_html/old-wp`. Leave the subdomain folders (bookmate, invento and others) where they are.
+3. Move the old WordPress files out of the web root, to a folder outside `public_html` such as `~/old-wp-backup`. Do not keep them under `public_html`: an old WordPress install there stays reachable and unpatched. Leave the subdomain folders (bookmate, invento and others) where they are.
 4. Upload `shakildev-site.zip` to `public_html` and extract it. Check that `.htaccess` and `contact.php` are there.
 5. Open https://shakildev.com. Check the hero, the CV download, and that the contact form sends to your inbox.
+
+The root `.htaccess` is scoped to `shakildev.com`, so subdomain folders inside `public_html` keep their own behaviour. They still serve `index.php`, and the portfolio's SPA fallback and long cache headers don't apply to them.
 
 The contact form uses PHP `mail()` from `no-reply@shakildev.com`. If messages land in spam, add an SPF record for the host in DNS.
 

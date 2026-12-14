@@ -1,6 +1,7 @@
 # shakildev.com — static React build (Apache / LiteSpeed)
+# Subdomain folders inside public_html inherit this file, so everything site-specific is scoped to the main host.
 Options -Indexes
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -8,7 +9,8 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  # Single page: unknown paths fall back to the home page (real files and folders are served as-is)
+  # Single page: unknown paths fall back to the home page (real files and folders are served as-is). Main host only.
+  RewriteCond %{HTTP_HOST} ^(www\.)?shakildev\.com$ [NC]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
@@ -19,15 +21,21 @@ DirectoryIndex index.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  # Hashed build assets never change: cache for a year. HTML always revalidates.
+  # Hashed build assets never change: cache for a year. HTML always revalidates. Main host only (subdomains inherit this file).
   <FilesMatch "\.(js|css|woff2)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
+      Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
   </FilesMatch>
   <FilesMatch "\.(webp|png|svg|ico|pdf|webmanifest)$">
-    Header set Cache-Control "public, max-age=604800"
+    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
+      Header set Cache-Control "public, max-age=604800"
+    </If>
   </FilesMatch>
   <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache"
+    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
+      Header set Cache-Control "no-cache"
+    </If>
   </FilesMatch>
 </IfModule>
 

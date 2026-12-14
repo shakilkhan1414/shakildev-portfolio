@@ -1,5 +1,6 @@
 import { Suspense, useEffect, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { Navbar } from './components/layout/Navbar'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
@@ -12,11 +13,18 @@ import { Stats } from './sections/Stats'
 import { TechStack } from './sections/TechStack'
 import { FeaturedWork } from './sections/work/FeaturedWork'
 
-/** Each boundary hydrates as its own unit, so React can yield between sections instead of one long task. */
-const Island = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>
+/** Each island hydrates as its own unit (React can yield between sections), and a crash in one section cannot blank the page. */
+const Island = ({ children }: { children: ReactNode }) => (
+  <ErrorBoundary>
+    <Suspense fallback={null}>{children}</Suspense>
+  </ErrorBoundary>
+)
 
 export default function App() {
-  useEffect(() => startSmoothScroll(), [])
+  useEffect(() => {
+    document.documentElement.classList.add('hydrated')
+    return startSmoothScroll()
+  }, [])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2 focus:text-bg">

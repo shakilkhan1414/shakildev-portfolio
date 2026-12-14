@@ -1,4 +1,5 @@
 import { lazy, Suspense, type CSSProperties } from 'react'
+import { ErrorBoundary } from '../../components/ui/ErrorBoundary'
 import { Icon } from '../../components/ui/Icon'
 import { profile } from '../../content'
 import { useDeferred3D } from '../../hooks/useCanRender3D'
@@ -77,9 +78,11 @@ export function Hero() {
         <div className="pop relative order-1 lg:order-2">
           <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[150%] max-w-[760px] -translate-x-1/2 -translate-y-1/2">
             {can3D && (
-              <Suspense fallback={null}>
-                <HeroScene />
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={null}>
+                  <HeroScene />
+                </Suspense>
+              </ErrorBoundary>
             )}
           </div>
           <PortraitFrame />

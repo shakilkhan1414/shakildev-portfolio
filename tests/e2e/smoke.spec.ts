@@ -19,7 +19,7 @@ test('mobile menu opens and Contact scrolls the contact section into view', asyn
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Open menu' }).click()
-  await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'Contact' }).click()
+  await page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Contact' }).click()
   await expect(page.locator('#contact')).toBeInViewport({ ratio: 0.1, timeout: 5000 })
 })
 
@@ -50,4 +50,19 @@ test('the CV downloads as a PDF', async ({ request }) => {
   const res = await request.get('/cv/MD_Shakil_Khan_CV.pdf')
   expect(res.status()).toBe(200)
   expect((await res.body()).subarray(0, 4).toString()).toBe('%PDF')
+})
+
+test('prerendered sections are visible before (or without) JavaScript', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false })
+  const page = await ctx.newPage()
+  await page.goto('/')
+  const opacity = (sel: string) => page.locator(sel).first().evaluate((el) => {
+    let o = 1
+    for (let e: Element | null = el; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity)
+    return o
+  })
+  expect(await opacity('#about-title')).toBe(1)
+  expect(await opacity('#work article h3')).toBe(1)
+  expect(await opacity('#experience li')).toBe(1)
+  await ctx.close()
 })

@@ -31,7 +31,7 @@ it('sends valid input as JSON to /contact.php, then shows success and resets', a
   expect(await screen.findByText(/thanks, ada/i)).toBeInTheDocument()
   const [url, init] = fetchMock.mock.calls[0]
   expect(url).toBe('/contact.php')
-  expect(JSON.parse(init.body)).toMatchObject({ name: 'Ada', email: 'ada@example.com', message: 'Hello, I have a role for you.', company: '' })
+  expect(JSON.parse(init.body)).toMatchObject({ name: "Ada", email: "ada@example.com", message: "Hello, I have a role for you.", hp_field: "" })
 })
 
 it('shows a retry message and re-enables the button when the network fails', async () => {
@@ -49,4 +49,24 @@ it('explains when the server rate-limits', async () => {
   fill('Ada', 'ada@example.com', 'Hello, I have a role for you.')
   submit()
   expect(await screen.findByText(/too many messages/i)).toBeInTheDocument()
+})
+
+it('gives up after 15 seconds on a stalled connection instead of spinning forever', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  fetchMock.mockImplementation((_url: string, init: RequestInit) =>
+    new Promise((_, reject) => init.signal?.addEventListener('abort', () => reject(new DOMException('timeout', 'TimeoutError')))))
+  render(<Contact />)
+  fill('Ada', 'ada@example.com', 'Hello, I have a role for you.')
+  submit()
+  await vi.advanceTimersByTimeAsync(15100)
+  expect(await screen.findByText("Couldn't send. Try again or email me directly.")).toBeInTheDocument()
+  vi.useRealTimers()
+})
+
+it('uses a non-autofillable honeypot field', () => {
+  render(<Contact />)
+  expect(document.querySelector('input[name="company"]')).toBeNull()
+  const hp = document.querySelector('input[name="hp_field"]')
+  expect(hp).not.toBeNull()
+  expect(screen.getByLabelText('Leave this empty')).toBe(hp)
 })

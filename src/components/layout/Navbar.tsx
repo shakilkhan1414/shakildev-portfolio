@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navItems, profile } from '../../content'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { Logo } from '../brand/Logo'
@@ -11,6 +11,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useScrollSpy(ids)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -21,7 +23,12 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    menuRef.current?.querySelector<HTMLElement>('a')?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
@@ -71,6 +78,7 @@ export function Navbar() {
             <Icon name="download" /> CV
           </a>
           <button
+            ref={toggleRef}
             type="button"
             className="grid size-10 place-items-center rounded-xl text-text ring-1 ring-line md:hidden"
             aria-expanded={open}
@@ -85,11 +93,10 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <motion.nav
+            ref={menuRef}
             id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
+            aria-label="Mobile"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -115,7 +122,7 @@ export function Navbar() {
                 </a>
               </li>
             </ul>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

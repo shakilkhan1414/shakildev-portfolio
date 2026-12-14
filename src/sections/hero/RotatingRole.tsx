@@ -12,7 +12,9 @@ export function RotatingRole({ roles, interval = 2800 }: { roles: string[]; inte
   }, [reduced, roles.length, interval])
 
   return (
-    <span className="relative inline-grid h-[1.25em] overflow-hidden align-bottom" aria-live="polite">
+    <>
+    <span className="sr-only">{roles.join(', ')}</span>
+    <span className="relative inline-grid h-[1.25em] overflow-hidden align-bottom" aria-hidden="true">
       <AnimatePresence initial={false}>
         <motion.span
           key={roles[i]}
@@ -26,5 +28,6 @@ export function RotatingRole({ roles, interval = 2800 }: { roles: string[]; inte
         </motion.span>
       </AnimatePresence>
     </span>
+    </>
   )
 }

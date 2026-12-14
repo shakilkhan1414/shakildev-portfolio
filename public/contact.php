@@ -1,5 +1,5 @@
 <?php
-// Contact form endpoint for shakildev.com. Accepts JSON {name, email, message, company(honeypot)}.
+// Contact form endpoint for shakildev.com. Accepts JSON {name, email, message, hp_field(honeypot)}.
 // Responses: 200 {ok:true} | 422 invalid | 429 rate_limited | 403 foreign origin | 405 not POST | 500 send failed.
 declare(strict_types=1);
 
@@ -37,10 +37,10 @@ if (!is_array($data)) respond(422, ['ok' => false, 'error' => 'invalid']);
 $name = trim((string)($data['name'] ?? ''));
 $email = trim((string)($data['email'] ?? ''));
 $message = trim((string)($data['message'] ?? ''));
-$company = trim((string)($data['company'] ?? ''));
+$honeypot = trim((string)($data['hp_field'] ?? ''));
 
 // Honeypot: bots fill the hidden field. Pretend success, send nothing.
-if ($company !== '') respond(200, ['ok' => true]);
+if ($honeypot !== '') respond(200, ['ok' => true]);
 
 $valid = $name !== '' && mb_strlen($name) <= 100 && !preg_match('/[\r\n]/', $name)
     && filter_var($email, FILTER_VALIDATE_EMAIL) && mb_strlen($email) <= 200 && !preg_match('/[\r\n]/', $email)

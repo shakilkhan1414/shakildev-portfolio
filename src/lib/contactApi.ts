@@ -1,4 +1,5 @@
-export type ContactData = { name: string; email: string; message: string; company?: string }
+/** hp_field is the honeypot: hidden from people, deliberately non-semantic so browsers never autofill it. */
+export type ContactData = { name: string; email: string; message: string; hp_field?: string }
 export type ContactResult = 'ok' | 'invalid' | 'rate_limited' | 'error'
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -12,12 +13,16 @@ export function validate(d: ContactData): Partial<Record<'name' | 'email' | 'mes
   return errors
 }
 
-export async function sendContact(data: ContactData): Promise<ContactResult> {
+export async function sendContact(data: ContactData, timeoutMs = 15000): Promise<ContactResult> {
+  // Manual abort (not AbortSignal.timeout) for older Safari support.
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
     const res = await fetch('/contact.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, company: data.company ?? '' }),
+      body: JSON.stringify({ ...data, hp_field: data.hp_field ?? '' }),
+      signal: ctrl.signal,
     })
     if (res.ok) return 'ok'
     if (res.status === 422) return 'invalid'
@@ -25,5 +30,7 @@ export async function sendContact(data: ContactData): Promise<ContactResult> {
     return 'error'
   } catch {
     return 'error'
+  } finally {
+    clearTimeout(timer)
   }
 }

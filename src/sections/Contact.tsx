@@ -6,7 +6,7 @@ import { profile } from '../content'
 import { sendContact, validate, type ContactData } from '../lib/contactApi'
 
 type Status = 'idle' | 'sending' | 'ok' | 'error' | 'rate_limited' | 'invalid'
-const empty: ContactData = { name: '', email: '', message: '', company: '' }
+const empty: ContactData = { name: '', email: '', message: '', hp_field: '' }
 
 const channels: { icon: IconName; label: string; value: string; href: string }[] = [
   { icon: 'mail', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
@@ -103,8 +103,8 @@ export function Contact() {
           </div>
           {/* honeypot: hidden from people, tempting for bots */}
           <div aria-hidden="true" className="absolute left-[-10000px] top-auto size-px overflow-hidden">
-            <label htmlFor="c-company">Company</label>
-            <input id="c-company" name="company" tabIndex={-1} autoComplete="off" value={data.company} onChange={set('company')} />
+            <label htmlFor="c-hp">Leave this empty</label>
+            <input id="c-hp" name="hp_field" tabIndex={-1} autoComplete="off" value={data.hp_field} onChange={set('hp_field')} />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">

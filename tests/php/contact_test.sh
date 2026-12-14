@@ -16,14 +16,14 @@ check() { # name expected actual
 }
 post() { curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data "$1" "http://127.0.0.1:$PORT/contact.php"; }
 
-valid='{"name":"Ada","email":"ada@example.com","message":"Hello there, a role for you.","company":""}'
+valid='{"name":"Ada","email":"ada@example.com","message":"Hello there, a role for you.","hp_field":""}'
 check "valid -> 200" 200 "$(post "$valid")"
 check "valid message was logged" 1 "$(grep -c '^Email: ada@example.com' "$LOG" 2>/dev/null || echo 0)"
-check "bad email -> 422" 422 "$(post '{"name":"Ada","email":"nope","message":"Hello there, a role for you.","company":""}')"
+check "bad email -> 422" 422 "$(post '{"name":"Ada","email":"nope","message":"Hello there, a role for you.","hp_field":""}')"
 long=$(head -c 5001 /dev/zero | tr '\0' 'a')
 check "message > 5000 -> 422" 422 "$(post "{\"name\":\"Ada\",\"email\":\"ada@example.com\",\"message\":\"$long\",\"company\":\"\"}")"
-check "header injection in name -> 422" 422 "$(post '{"name":"Ada\r\nBcc: x@y.z","email":"ada@example.com","message":"Hello there, a role for you.","company":""}')"
-check "honeypot -> 200" 200 "$(post '{"name":"Bot","email":"bot@example.com","message":"Buy cheap things now!!","company":"Spam Inc"}')"
+check "header injection in name -> 422" 422 "$(post '{"name":"Ada\r\nBcc: x@y.z","email":"ada@example.com","message":"Hello there, a role for you.","hp_field":""}')"
+check "honeypot -> 200" 200 "$(post '{"name":"Bot","email":"bot@example.com","message":"Buy cheap things now!!","hp_field":"Spam Inc"}')"
 check "honeypot not logged" 0 "$(grep -c 'bot@example.com' "$LOG" 2>/dev/null || true)"
 check "GET -> 405" 405 "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/contact.php")"
 check "foreign Origin -> 403" 403 "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://evil.example' -H 'Content-Type: application/json' --data "$valid" "http://127.0.0.1:$PORT/contact.php")"
