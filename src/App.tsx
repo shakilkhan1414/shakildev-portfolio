@@ -5,6 +5,7 @@ import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
 import { Hero } from './sections/hero/Hero'
 import { ClientSites } from './sections/ClientSites'
+import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
 import { TechStack } from './sections/TechStack'
 import { OpenSource } from './sections/OpenSource'
@@ -28,6 +29,7 @@ export default function App() {
         <ClientSites />
         <Experience />
         <TechStack />
+        <Contact />
       </main>
       <Footer />
     </>
