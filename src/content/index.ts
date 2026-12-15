@@ -98,7 +98,7 @@ export const featured: CaseStudy[] = [
     ],
     impact: ['Full-stack ownership from service design to UI', 'Spring Boot microservices behind a responsive React UI'],
     stack: ['Spring Boot', 'Java', 'Microservices', 'React', 'REST API'],
-    image: work('recruitment-system', 'Recruitment system AI screening screen ranking candidates by fit with explanations'),
+    image: work('recruitment-system', 'Recruitment system hiring dashboard with manpower planning and requisition approval status'),
     device: 'browser',
     links: [],
     accent: 'violet',

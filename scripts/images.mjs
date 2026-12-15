@@ -15,7 +15,7 @@ const featured = {
   shc100: `${ATTACHED}/31.png`,
   'green-guard-ai': `${ATTACHED}/32.png`,
   bookmate: `${ATTACHED}/33.png`,
-  'recruitment-system': `${ATTACHED}/34.png`,
+  'recruitment-system': join(root, 'assets/recruitment-system-source.png'), // real RMS screenshot
 }
 const repoFolders = {
   bookmate: 'bookmate-Laravel_React',
