@@ -96,3 +96,18 @@ test('the hero orb draws its particles on desktop (plain WebGL)', async ({ brows
   expect(errors).toEqual([])
   await ctx.close()
 })
+
+test('every logo and icon points at a drawing in the page sprite, and draws', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const result = await page.evaluate(() => {
+    const uses = [...document.querySelectorAll<SVGUseElement>('use')]
+    const missing = uses.map((u) => u.getAttribute('href')!).filter((h) => !document.querySelector(h))
+    const shown = uses.filter((u) => u.closest('svg')!.getBoundingClientRect().width > 0)
+    const blank = shown.filter((u) => u.getBBox().width === 0).map((u) => u.getAttribute('href'))
+    return { count: uses.length, shown: shown.length, missing, blank }
+  })
+  expect(result.count).toBeGreaterThan(30)
+  expect(result.shown).toBeGreaterThan(10)
+  expect(result.missing).toEqual([])
+  expect(result.blank).toEqual([])
+})

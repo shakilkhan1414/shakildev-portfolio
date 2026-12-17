@@ -1,18 +1,13 @@
-import {
-  siClaude, siCss, siDart, siDocker, siFirebase, siFlutter, siGit, siGithub, siHtml5, siJavascript, siJsonwebtokens,
-  siLaravel, siLinux, siMongodb, siMysql, siNextdotjs, siOllama, siOpenjdk, siPhp, siPostgresql, siPostman, siReact,
-  siRedis, siSpringboot, siTailwindcss, siTypescript, siVuedotjs, siWordpress, siBootstrap,
-} from 'simple-icons'
-
-type SimpleIcon = { path: string; hex: string; title: string }
-
-// Named imports keep the bundle small (the package has 3000+ icons).
-const map: Record<string, SimpleIcon> = {
-  Laravel: siLaravel, PHP: siPhp, 'Spring Boot': siSpringboot, Java: siOpenjdk, JWT: siJsonwebtokens,
-  React: siReact, 'Next.js': siNextdotjs, 'Vue.js': siVuedotjs, TypeScript: siTypescript, JavaScript: siJavascript,
-  'Tailwind CSS': siTailwindcss, Bootstrap: siBootstrap, HTML5: siHtml5, CSS3: siCss, Flutter: siFlutter, Dart: siDart,
-  Firebase: siFirebase, MySQL: siMysql, PostgreSQL: siPostgresql, MongoDB: siMongodb, Redis: siRedis, Docker: siDocker,
-  Linux: siLinux, Git: siGit, GitHub: siGithub, Postman: siPostman, WordPress: siWordpress, 'Claude Code': siClaude, Ollama: siOllama,
+/**
+ * Brand colours from Simple Icons (CC0). The drawings themselves live in the page sprite (SvgSprite), so the app's
+ * JavaScript only carries these colours. sprite.test.tsx checks this list against the sprite and Simple Icons.
+ */
+export const logoHex: Record<string, string> = {
+  Laravel: 'FF2D20', PHP: '777BB4', 'Spring Boot': '6DB33F', Java: '000000', JWT: '000000', React: '61DAFB',
+  'Next.js': '000000', 'Vue.js': '4FC08D', TypeScript: '3178C6', JavaScript: 'F7DF1E', 'Tailwind CSS': '06B6D4',
+  Bootstrap: '7952B3', HTML5: 'E34F26', CSS3: '663399', Flutter: '02569B', Dart: '0175C2', Firebase: 'DD2C00',
+  MySQL: '4479A1', PostgreSQL: '4169E1', MongoDB: '47A248', Redis: 'FF4438', Docker: '6172FF', Linux: 'FCC624',
+  Git: 'F03C2E', GitHub: '181717', Postman: 'FF6C37', WordPress: '21759B', 'Claude Code': 'D97757', Ollama: '000000',
 }
 
 function readable(hex: string) {
@@ -22,25 +17,12 @@ function readable(hex: string) {
 }
 
 /** Sprite id of a logo, e.g. "Spring Boot" → "logo-spring-boot". */
-const logoId = (name: string) => `logo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
-
-/** Every logo drawing once, as <symbol>s for the page sprite (see SvgSprite). */
-export function LogoSymbols() {
-  return (
-    <>
-      {Object.entries(map).map(([name, icon]) => (
-        <symbol key={name} id={logoId(name)} viewBox="0 0 24 24">
-          <path d={icon.path} />
-        </symbol>
-      ))}
-    </>
-  )
-}
+export const logoId = (name: string) => `logo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
 
 /** Brand logo from Simple Icons (CC0), drawn from the page sprite, or a monogram when none exists. */
 export function TechLogo({ name, className = 'size-6' }: { name: string; className?: string }) {
-  const icon: SimpleIcon | undefined = map[name]
-  if (!icon) {
+  const hex: string | undefined = logoHex[name]
+  if (!hex) {
     const mono = name.replace(/[^A-Za-z ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
     return (
       <span aria-hidden="true" className={`grid place-items-center rounded-md bg-gradient-to-br from-cyan/30 to-violet/30 font-mono text-[10px] font-bold text-text ${className}`}>
@@ -49,7 +31,7 @@ export function TechLogo({ name, className = 'size-6' }: { name: string; classNa
     )
   }
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill={readable(icon.hex)}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill={readable(hex)}>
       <use href={`#${logoId(name)}`} />
     </svg>
   )
