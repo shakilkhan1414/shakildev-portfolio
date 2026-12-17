@@ -1,10 +1,19 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { TechLogo } from '../components/ui/TechLogo'
+import { useFinePointer } from '../hooks/useFinePointer'
+import { chipOpacity, IDLE, idleStep, type SphereState } from './sphereMotion'
 
-/** Interactive 3D sphere of tech logos: Fibonacci points, projected in JS each frame. Drag to spin; idles with auto-rotation. */
+/**
+ * Interactive 3D sphere of tech logos: Fibonacci points, projected in JS each frame. Drag to spin; idles with
+ * auto-rotation. Touch devices redraw every other frame (two motion steps per draw, so the same speed): it halves
+ * the style and paint work on phones, where this section otherwise keeps the main thread ~35% busy.
+ */
 export function TechSphere({ items }: { items: string[] }) {
   const stage = useRef<HTMLDivElement>(null)
   const nodes = useRef<(HTMLLIElement | null)[]>([])
+  const fine = useFinePointer()
+  const fineRef = useRef(fine)
+  fineRef.current = fine
   const points = useMemo(() => {
     const n = items.length
     const golden = Math.PI * (3 - Math.sqrt(5))
@@ -18,10 +27,8 @@ export function TechSphere({ items }: { items: string[] }) {
   useEffect(() => {
     const el = stage.current
     if (!el) return
-    let ax = -0.25
-    let ay = 0
-    let vx = 0.0012
-    let vy = 0.0035
+    let s: SphereState = { ax: -0.25, ay: 0, vx: IDLE.vx, vy: IDLE.vy }
+    let tick = 0
     let dragging = false
     let lx = 0
     let ly = 0
@@ -29,11 +36,13 @@ export function TechSphere({ items }: { items: string[] }) {
     let visible = true
 
     const frame = () => {
-      if (!dragging) {
-        ay += vy
-        ax += vx * Math.sin(ay * 0.5)
-        vy += (0.0035 - vy) * 0.02
+      const every = fineRef.current ? 1 : 2
+      if ((tick++ % every) !== 0) {
+        if (visible) raf = requestAnimationFrame(frame)
+        return
       }
+      if (!dragging) for (let k = 0; k < every; k++) s = idleStep(s)
+      const { ax, ay } = s
       const R = el.clientWidth * 0.4
       const [sx, cx, sy, cy] = [Math.sin(ax), Math.cos(ax), Math.sin(ay), Math.cos(ay)]
       points.forEach(([x, y, z], i) => {
@@ -46,7 +55,7 @@ export function TechSphere({ items }: { items: string[] }) {
         if (!node) return
         // 2D transform + opacity only: no per-chip GPU layer or blur, which iOS Safari can't afford x40 every frame.
         node.style.transform = `translate(-50%, -50%) translate(${x1 * R}px, ${y2 * R}px) scale(${0.55 + depth * 0.65})`
-        node.style.opacity = String(0.2 + depth * 0.8)
+        node.style.opacity = String(chipOpacity(depth))
         node.style.zIndex = String(Math.round(depth * 100))
       })
       if (visible) raf = requestAnimationFrame(frame)
@@ -67,10 +76,8 @@ export function TechSphere({ items }: { items: string[] }) {
     }
     const move = (e: PointerEvent) => {
       if (!dragging) return
-      vy = (e.clientX - lx) * 0.004
-      vx = (e.clientY - ly) * 0.002
-      ay += vy
-      ax = Math.max(-1.2, Math.min(1.2, ax - (e.clientY - ly) * 0.004))
+      const vy = (e.clientX - lx) * 0.004
+      s = { ax: Math.max(-1.2, Math.min(1.2, s.ax - (e.clientY - ly) * 0.004)), ay: s.ay + vy, vx: (e.clientY - ly) * 0.002, vy }
       lx = e.clientX
       ly = e.clientY
     }

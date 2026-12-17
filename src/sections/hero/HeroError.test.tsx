@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
+import { media } from '../../test/setup'
 
 const calls = vi.hoisted(() => ({ n: 0 }))
 
@@ -18,6 +19,7 @@ import { Hero } from './Hero'
 
 it('keeps the hero on screen when the 3D scene fails to load or render', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
+  media.finePointer = true
   render(<Hero />)
   await vi.waitFor(() => expect(calls.n).toBeGreaterThan(0))
   await new Promise((r) => setTimeout(r, 50))

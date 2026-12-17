@@ -12,7 +12,10 @@ export function canRender3D(): boolean {
   if ((nav.hardwareConcurrency ?? 4) <= 2) return false
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+    const gl = (c.getContext('webgl2') || c.getContext('webgl')) as WebGLRenderingContext | null
+    // Only a probe: give the GPU context back right away (iOS in particular has little graphics memory to spare).
+    gl?.getExtension?.('WEBGL_lose_context')?.loseContext()
+    return !!gl
   } catch {
     return false
   }
@@ -25,11 +28,14 @@ export function useCanRender3D(): boolean {
   return ok
 }
 
-/** Like useCanRender3D, but only turns true once the page has loaded and the main thread is idle, so heavy 3D never delays first paint or input. */
-export function useDeferred3D(delayMs = 1200): boolean {
+/**
+ * Like useCanRender3D, but only turns true once the page has loaded and the main thread is idle, so heavy 3D never
+ * delays first paint or input. With `enabled` false (e.g. touch devices) it never probes WebGL at all.
+ */
+export function useDeferred3D(enabled = true, delayMs = 1200): boolean {
   const [ok, setOk] = useState(false)
   useEffect(() => {
-    if (!canRender3D()) return
+    if (!enabled || !canRender3D()) return
     let cancelled = false
     let idle = 0
     const timer: { id?: ReturnType<typeof setTimeout> } = {}
@@ -49,6 +55,6 @@ export function useDeferred3D(delayMs = 1200): boolean {
       const w = window as Window & { cancelIdleCallback?: (id: number) => void }
       if (idle) w.cancelIdleCallback?.(idle)
     }
-  }, [delayMs])
+  }, [enabled, delayMs])
   return ok
 }

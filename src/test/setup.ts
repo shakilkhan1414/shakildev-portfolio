@@ -4,13 +4,13 @@ import { cleanup } from '@testing-library/react'
 
 afterEach(() => cleanup())
 
-/** Tests can flip this to simulate prefers-reduced-motion. */
-export const media = { reducedMotion: false }
+/** Tests can flip these to simulate prefers-reduced-motion and a mouse/trackpad (hover + fine pointer) device. */
+export const media = { reducedMotion: false, finePointer: false }
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn((query: string) => ({
-    matches: query.includes('prefers-reduced-motion') ? media.reducedMotion : false,
+    matches: query.includes('prefers-reduced-motion') ? media.reducedMotion : query.includes('pointer: fine') ? media.finePointer : false,
     media: query,
     onchange: null,
     addEventListener: vi.fn(),
@@ -30,7 +30,10 @@ class IO {
 Object.defineProperty(window, 'IntersectionObserver', { writable: true, value: IO })
 Object.defineProperty(globalThis, 'IntersectionObserver', { writable: true, value: IO })
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
-afterEach(() => { media.reducedMotion = false })
+afterEach(() => {
+  media.reducedMotion = false
+  media.finePointer = false
+})
 
 class RO {
   observe() {}

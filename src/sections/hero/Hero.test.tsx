@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { beforeEach, vi } from 'vitest'
+import { media } from '../../test/setup'
 
 const state = vi.hoisted(() => ({ can3D: false, sceneLoaded: 0 }))
 
@@ -46,8 +47,9 @@ it('labels each floating tech chip with its logo', () => {
   chips.forEach((c) => expect(c.querySelector('svg')).not.toBeNull())
 })
 
-it('lazy-loads the 3D scene when the device can render it', async () => {
+it('lazy-loads the 3D scene on a mouse/trackpad device that can render it', async () => {
   state.can3D = true
+  media.finePointer = true
   render(<Hero />)
   expect(await screen.findByTestId('hero-scene')).toBeInTheDocument()
   expect(state.sceneLoaded).toBe(1)
@@ -56,4 +58,28 @@ it('lazy-loads the 3D scene when the device can render it', async () => {
 it('links Facebook alongside the other social profiles', () => {
   render(<Hero />)
   expect(screen.getByRole('link', { name: /facebook/i })).toHaveAttribute('href', 'https://www.facebook.com/shakil.khan.1414/')
+})
+
+it('never loads the 3D scene on touch devices, even when WebGL is available (the static glow stays)', async () => {
+  state.can3D = true
+  render(<Hero />)
+  await new Promise((r) => setTimeout(r, 50))
+  expect(screen.queryByTestId('hero-scene')).toBeNull()
+})
+
+it('pauses the hero animations while it is scrolled out of view, and resumes when it returns', async () => {
+  const { controllableIO } = await import('../../test/io')
+  const io = controllableIO()
+  try {
+    const { container } = render(<Hero />)
+    const section = container.querySelector('section#top')!
+    expect(section).not.toHaveAttribute('data-paused')
+    await vi.waitFor(() => expect(io.observed()).toContain(section))
+    act(() => io.show(section, false))
+    expect(section).toHaveAttribute('data-paused')
+    act(() => io.show(section, true))
+    expect(section).not.toHaveAttribute('data-paused')
+  } finally {
+    io.restore()
+  }
 })

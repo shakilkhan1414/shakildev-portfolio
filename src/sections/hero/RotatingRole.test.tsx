@@ -40,3 +40,17 @@ it('stays on the first role when reduced motion is preferred', () => {
   expect(shown(container, 'A much longer beta role')).toBeNull()
   expect(shown(container, 'Alpha role')).not.toBeNull()
 })
+
+it('animates letters without a blur filter on touch devices', () => {
+  const { container } = render(<RotatingRole roles={roles} />)
+  act(() => vi.advanceTimersByTime(3200))
+  const letters = container.querySelectorAll<HTMLElement>('[data-role] > span')
+  expect(letters.length).toBeGreaterThan(0)
+  letters.forEach((l) => expect(l.style.filter).toBe(''))
+})
+
+it('stops rotating while paused (hero scrolled out of view)', () => {
+  const { container } = render(<RotatingRole roles={roles} paused />)
+  act(() => vi.advanceTimersByTime(3300))
+  expect(shown(container, 'A much longer beta role')).toBeNull()
+})

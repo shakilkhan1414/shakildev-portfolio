@@ -21,7 +21,23 @@ function readable(hex: string) {
   return lum < 0.32 ? '#e6edf7' : `#${hex}`
 }
 
-/** Brand logo from Simple Icons (CC0), or a monogram when none exists. */
+/** Sprite id of a logo, e.g. "Spring Boot" → "logo-spring-boot". */
+const logoId = (name: string) => `logo-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+
+/** Every logo drawing once, as <symbol>s for the page sprite (see SvgSprite). */
+export function LogoSymbols() {
+  return (
+    <>
+      {Object.entries(map).map(([name, icon]) => (
+        <symbol key={name} id={logoId(name)} viewBox="0 0 24 24">
+          <path d={icon.path} />
+        </symbol>
+      ))}
+    </>
+  )
+}
+
+/** Brand logo from Simple Icons (CC0), drawn from the page sprite, or a monogram when none exists. */
 export function TechLogo({ name, className = 'size-6' }: { name: string; className?: string }) {
   const icon: SimpleIcon | undefined = map[name]
   if (!icon) {
@@ -34,7 +50,7 @@ export function TechLogo({ name, className = 'size-6' }: { name: string; classNa
   }
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill={readable(icon.hex)}>
-      <path d={icon.path} />
+      <use href={`#${logoId(name)}`} />
     </svg>
   )
 }

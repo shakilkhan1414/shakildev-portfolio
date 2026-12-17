@@ -27,7 +27,7 @@ export function Experience() {
             className="relative"
           >
             <span className="absolute -left-[41px] top-2 grid size-4 place-items-center rounded-full bg-bg ring-2 ring-cyan sm:-left-[57px]">
-              <span className={`size-1.5 rounded-full ${i === 0 ? 'bg-green motion-safe:animate-pulse' : 'bg-cyan'}`} />
+              <span className={`size-1.5 rounded-full ${i === 0 ? 'bg-green fine:motion-safe:animate-pulse' : 'bg-cyan'}`} />
             </span>
             <div className="glass rounded-2xl p-6 sm:p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-2">

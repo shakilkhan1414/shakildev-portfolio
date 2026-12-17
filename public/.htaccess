@@ -1,5 +1,6 @@
 # shakildev.com — static React build (Apache / LiteSpeed)
 # Subdomain folders inside public_html inherit this file, so everything site-specific is scoped to the main host.
+# Note: this host ignores <If> blocks, so the main host is detected with SetEnvIf and rules use "env=".
 Options -Indexes
 DirectoryIndex index.html index.php
 
@@ -9,41 +10,36 @@ DirectoryIndex index.html index.php
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  # Single page: unknown paths fall back to the home page (real files and folders are served as-is). Main host only.
-  RewriteCond %{HTTP_HOST} ^(www\.)?shakildev\.com$ [NC]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
 </IfModule>
+
+# The site is one page: unknown URLs get a real 404 (not the home page, which search engines would count as duplicates).
+ErrorDocument 404 /404.html
+
+SetEnvIfNoCase Host "^(www\.)?shakildev\.com$" SHAKILDEV_MAIN
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  # Hashed build assets never change: cache for a year. HTML always revalidates. Main host only (subdomains inherit this file).
+  # Hashed build assets never change: cache for a year.
   <FilesMatch "\.(js|css|woff2)$">
-    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
-      Header set Cache-Control "public, max-age=31536000, immutable"
-    </If>
+    Header set Cache-Control "public, max-age=31536000, immutable" env=SHAKILDEV_MAIN
   </FilesMatch>
-  <FilesMatch "\.(webp|png|svg|ico|pdf|webmanifest)$">
-    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
-      Header set Cache-Control "public, max-age=604800"
-    </If>
+  <FilesMatch "\.(webp|png|svg|ico|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800" env=SHAKILDEV_MAIN
   </FilesMatch>
-  <FilesMatch "\.html$">
-    <If "%{HTTP_HOST} =~ /^(www\.)?shakildev\.com$/i">
-      Header set Cache-Control "no-cache"
-    </If>
+  # Pages and the CV always revalidate, so a new deploy or an updated CV is seen at once.
+  <FilesMatch "\.(html|pdf)$">
+    Header set Cache-Control "no-cache" env=SHAKILDEV_MAIN
   </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml application/manifest+json
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
 <IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript application/json image/svg+xml application/manifest+json
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml application/manifest+json
 </IfModule>
 
 AddType application/manifest+json .webmanifest

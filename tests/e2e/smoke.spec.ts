@@ -66,3 +66,33 @@ test('prerendered sections are visible before (or without) JavaScript', async ({
   expect(await opacity('#experience li')).toBe(1)
   await ctx.close()
 })
+
+test('glass panels are frosted (backdrop blur) on mouse/trackpad devices', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the desktop project runs on Chromium (Edge)')
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false })
+  const page = await ctx.newPage()
+  await page.goto('/', { waitUntil: 'networkidle' })
+  expect(await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)).toBe(true)
+  expect(await page.locator('.glass').first().evaluate((el) => getComputedStyle(el).backdropFilter)).toContain('blur')
+  await ctx.close()
+})
+
+test('the hero orb draws its particles on desktop (plain WebGL)', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the desktop project runs on Chromium (Edge)')
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false })
+  const page = await ctx.newPage()
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.goto('/', { waitUntil: 'load' })
+  const canvas = page.locator('#top canvas')
+  await expect(canvas).toHaveCount(1, { timeout: 20000 })
+  await page.addStyleTag({ content: '#top .pop > :not(:first-child) { visibility: hidden !important }' })
+  await page.waitForTimeout(1500)
+  const { default: sharp } = await import('sharp')
+  const { data, info } = await sharp(await canvas.screenshot()).raw().toBuffer({ resolveWithObject: true })
+  let lit = 0
+  for (let i = 0; i < data.length; i += info.channels) if (Math.max(data[i], data[i + 1], data[i + 2]) > 120) lit++
+  expect(lit).toBeGreaterThan(1500)
+  expect(errors).toEqual([])
+  await ctx.close()
+})

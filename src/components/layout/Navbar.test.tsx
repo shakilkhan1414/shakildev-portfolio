@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { navItems } from '../../content'
 import { Navbar } from './Navbar'
 
@@ -32,4 +32,32 @@ it('moves focus into the menu on open and back to the toggle on Escape', async (
   fireEvent.keyDown(document, { key: 'Escape' })
   expect(document.activeElement).toBe(toggle)
   expect(document.querySelector('[aria-modal]')).toBeNull()
+})
+
+it('closes the menu and unlocks scrolling when the screen becomes wide (phone rotated to landscape)', async () => {
+  const listeners: ((e: { matches: boolean }) => void)[] = []
+  const real = window.matchMedia
+  window.matchMedia = ((q: string) => ({
+    ...real(q),
+    matches: false,
+    addEventListener: (_: string, fn: (e: { matches: boolean }) => void) => q.includes('min-width: 768px') && listeners.push(fn),
+    removeEventListener: () => {},
+  })) as unknown as typeof window.matchMedia
+  try {
+    render(<Navbar />)
+    const toggle = screen.getByRole('button', { name: /menu/i })
+    fireEvent.click(toggle)
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(listeners.length).toBeGreaterThan(0)
+    act(() => listeners.forEach((fn) => fn({ matches: true })))
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(document.body.style.overflow).toBe('')
+  } finally {
+    window.matchMedia = real
+  }
+})
+
+it('gives the logo link an accessible name that includes its visible text', () => {
+  render(<Navbar />)
+  expect(screen.getByRole('link', { name: /^Shakil/ })).toHaveAttribute('href', '#top')
 })

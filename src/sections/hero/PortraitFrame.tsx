@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { PointerEvent } from 'react'
 import { TechLogo } from '../../components/ui/TechLogo'
+import { useFinePointer } from '../../hooks/useFinePointer'
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
 
 const chips = [
@@ -12,16 +13,27 @@ const chips = [
   { label: 'Flutter', cls: 'left-[-8%] top-[70%]', delay: 2.4 },
 ]
 
-/** Cut-out portrait that "pops" out of a holographic ring: one copy clipped to the circle, one to the area above its centre. */
-export function PortraitFrame() {
+/**
+ * Width the portrait image is shown at, for picking the right file: the frame is 78vw (max 440px) and the image is
+ * 122% of it, so 95vw up to 537px; on landscape phones the frame is min(32vw, 72vh). Keep index.html's preload in sync.
+ */
+export const PORTRAIT_SIZES = '(orientation: landscape) and (max-height: 520px) 39vw, (min-width: 564px) 537px, 95vw'
+
+/**
+ * Cut-out portrait that "pops" out of a holographic ring: one copy clipped to the circle, one to the area above its centre.
+ * The 3D tilt, depth and floating chips run only on mouse/trackpad devices; on touch devices it is flat, because
+ * iOS runs out of graphics memory with 3D layers and endless animations and leaves parts of the page black.
+ */
+export function PortraitFrame({ paused = false }: { paused?: boolean }) {
   const reduced = useReducedMotionPref()
+  const depth = useFinePointer() && !reduced
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 120, damping: 14 })
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 14 })
 
   function onMove(e: PointerEvent<HTMLDivElement>) {
-    if (reduced || e.pointerType !== 'mouse') return
+    if (!depth || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
     mx.set((e.clientX - r.left) / r.width - 0.5)
     my.set((e.clientY - r.top) / r.height - 0.5)
@@ -31,7 +43,7 @@ export function PortraitFrame() {
     <img
       src="/img/portrait/portrait-cutout-800.webp"
       srcSet="/img/portrait/portrait-cutout-400.webp 400w, /img/portrait/portrait-cutout-800.webp 800w"
-      sizes="(min-width: 1024px) 440px, 78vw"
+      sizes={PORTRAIT_SIZES}
       width={800}
       height={745}
       alt=""
@@ -44,16 +56,16 @@ export function PortraitFrame() {
 
   return (
     <div
-      className="relative mx-auto aspect-square w-[78vw] max-w-[440px] [perspective:1000px] short:w-[min(32vw,72vh)]"
+      className={`relative mx-auto aspect-square w-[78vw] max-w-[440px] short:w-[min(32vw,72vh)] ${depth ? '[perspective:1000px]' : ''}`}
       onPointerMove={onMove}
       onPointerLeave={() => {
         mx.set(0)
         my.set(0)
       }}
     >
-      <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative size-full">
+      <motion.div style={depth ? { rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' } : undefined} className="relative size-full">
         {/* rotating holographic ring */}
-        <div className="absolute inset-0 rounded-full p-[2px] [background:conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)] motion-safe:animate-[spin_9s_linear_infinite]">
+        <div className="absolute inset-0 rounded-full p-[2px] [background:conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)] fine:motion-safe:animate-[spin_9s_linear_infinite]">
           <div className="size-full rounded-full bg-bg" />
         </div>
         <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_50%_35%,#16386a_0%,#0b1430_55%,#070b18_100%)] shadow-[inset_0_0_60px_rgba(34,211,238,0.18),0_0_80px_-10px_rgba(167,139,250,0.45)]" />
@@ -62,7 +74,7 @@ export function PortraitFrame() {
         <div
           className="absolute inset-x-[3%] bottom-[3%] top-[-17%]"
           style={{
-            transform: 'translateZ(30px)',
+            transform: depth ? 'translateZ(30px)' : undefined,
             maskImage: 'radial-gradient(50% 41.2% at 50% 58.8%, #000 99.5%, transparent 100%), linear-gradient(#000, #000)',
             maskSize: '100% 100%, 100% 58.8%',
             maskRepeat: 'no-repeat',
@@ -82,8 +94,8 @@ export function PortraitFrame() {
             key={c.label}
             data-chip
             className={`glass absolute z-10 hidden items-center gap-1.5 rounded-full py-1.5 pl-2 pr-3 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] sm:inline-flex ${c.cls}`}
-            style={{ z: 60 }}
-            animate={reduced ? undefined : { y: [0, -10, 0] }}
+            style={depth ? { z: 60 } : undefined}
+            animate={depth && !paused ? { y: [0, -10, 0] } : depth ? { y: 0 } : undefined}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: c.delay }}
           >
             <span className="grid size-5 place-items-center rounded-full bg-white/[0.06]">

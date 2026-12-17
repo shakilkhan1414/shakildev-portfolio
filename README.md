@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
 <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8"/>
 <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4"/>
-<img src="https://img.shields.io/badge/Three.js-R3F-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js with React Three Fiber"/>
+<img src="https://img.shields.io/badge/WebGL-GLSL-990000?style=flat-square&logo=webgl&logoColor=white" alt="WebGL with custom GLSL shaders"/>
 <img src="https://img.shields.io/badge/Motion-Framer-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Motion"/>
 <img src="https://img.shields.io/badge/Tests-Vitest%20%2B%20Playwright-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest and Playwright"/>
 
@@ -41,7 +41,7 @@ This is the source of **[shakildev.com](https://shakildev.com)**, the personal p
 <tr><td valign="top" width="50%">
 
 **🌌 Hero & visuals**
-- Custom GLSL particle orb with React Three Fiber
+- Custom GLSL particle orb in plain WebGL (no 3D library, about 4 KB)
 - Portrait "pop-out" through a single CSS mask
 - Floating tech chips placed in 3D space
 - Rotating role headline, with a screen-reader text alternative

@@ -5,7 +5,7 @@ import { stats } from '../content'
 
 export function Stats() {
   return (
-    <section aria-label="Highlights" className="relative mx-auto -mt-6 max-w-6xl px-5 sm:px-8">
+    <section aria-label="Highlights" className="relative mx-auto max-w-6xl px-5 sm:px-8">
       <div className="glass grid grid-cols-2 overflow-hidden rounded-3xl md:grid-cols-4">
         {stats.map((s, i) => (
           <motion.div

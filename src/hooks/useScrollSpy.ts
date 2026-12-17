@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 
-/** Returns the id of the section currently nearest the top of the viewport. */
-export function useScrollSpy(ids: string[]): string {
+/**
+ * Returns the id of the section currently in the reading band of the viewport. It watches every section on the
+ * page (`main section[id]`), not only the ones in the menu: while a section without a menu entry is in view
+ * (the hero, Clients, Fiverr), no menu item stays wrongly highlighted.
+ */
+export function useScrollSpy(selector = 'main section[id]'): string {
   const [active, setActive] = useState('')
   useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e)
+    const els = [...document.querySelectorAll<HTMLElement>(selector)]
     if (!els.length) return
     const io = new IntersectionObserver(
       (entries) => {
@@ -15,6 +19,6 @@ export function useScrollSpy(ids: string[]): string {
     )
     els.forEach((e) => io.observe(e))
     return () => io.disconnect()
-  }, [ids])
+  }, [selector])
   return active
 }

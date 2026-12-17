@@ -1,6 +1,6 @@
 // Cuts the portrait out of its background (locally, no upload) and grades it to match the site palette.
 // Usage: node scripts/portrait.mjs   (the original photo is never modified)
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { removeBackground } from '@imgly/background-removal-node'
@@ -9,6 +9,13 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = 'D:/career-claude/portfolio/wp-content/uploads/2026/07/shakil_khan_19.png'
 const out = (f) => join(root, 'public/img/portrait', f)
+
+// The original photo came from the old WordPress site, which now lives in the private portfolio-wordpress repo.
+// Without it, keep the portrait images already in public/img/portrait.
+if (!existsSync(SRC)) {
+  console.log(`skipped portrait: ${SRC} not found (existing images in public/img/portrait kept)`)
+  process.exit(0)
+}
 mkdirSync(join(root, 'public/img/portrait'), { recursive: true })
 
 const blob = await removeBackground(pathToFileURL(SRC).href, { model: 'medium', output: { format: 'image/png', quality: 1 } })

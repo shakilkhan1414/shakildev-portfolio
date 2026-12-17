@@ -1,20 +1,19 @@
 // Builds optimised images for the site from the original screenshots (originals are never modified).
 // Usage: node scripts/images.mjs
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pub = (...p) => join(root, 'public', ...p)
-const ATTACHED = 'C:/Users/HP/AppData/Local/Temp/claude/c10f99e0b2b5c4f5/502a7d27-823b-42f8-b91c-b01ae9720b8f/images'
 const UPLOADS = 'D:/career-claude/portfolio/wp-content/uploads/2023/04'
 const REPOS = 'D:/career-claude/github/repos'
 
 const featured = {
-  shc100: `${ATTACHED}/31.png`,
-  'green-guard-ai': `${ATTACHED}/32.png`,
-  bookmate: `${ATTACHED}/33.png`,
+  shc100: join(root, 'assets/shc100-source.png'),
+  'green-guard-ai': join(root, 'assets/green-guard-ai-source.png'),
+  bookmate: join(root, 'assets/bookmate-source.png'),
   'recruitment-system': join(root, 'assets/recruitment-system-source.png'), // real RMS screenshot
 }
 const repoFolders = {
@@ -38,10 +37,17 @@ mkdirSync(pub('img/clients'), { recursive: true })
 for (const [slug, src] of Object.entries(featured)) {
   for (const w of [640, 1280]) await cover(src, pub('img/work', `${slug}-${w}.webp`), w, w / 2)
 }
-for (const [name, folder] of Object.entries(repoFolders)) {
+// The repo banners and client screenshots come from folders that may not be on this PC (the old WordPress site now
+// lives in a private repo). Their built images are already in public/, so a missing source folder is skipped.
+const skip = (dir, what) => {
+  if (existsSync(dir)) return false
+  console.log(`skipped ${what}: ${dir} not found (existing images in public/ kept)`)
+  return true
+}
+if (!skip(REPOS, 'repo banners')) for (const [name, folder] of Object.entries(repoFolders)) {
   copyFileSync(join(REPOS, folder, '.github/assets/banner.svg'), pub('img/repos', `${name}.svg`))
   console.log(`/public/img/repos/${name}.svg  (animated SVG)`)
 }
 const sources = JSON.parse(readFileSync(join(root, 'scripts/client-sites.source.json'), 'utf8'))
 const live = new Set(JSON.parse(readFileSync(join(root, 'src/content/clientSites.live.json'), 'utf8')).sites.map((s) => s.id))
-for (const s of sources.filter((s) => live.has(s.id))) await cover(join(UPLOADS, s.file), pub('img/clients', `${s.id}-640.webp`), 640, 320)
+if (!skip(UPLOADS, 'client screenshots')) for (const s of sources.filter((s) => live.has(s.id))) await cover(join(UPLOADS, s.file), pub('img/clients', `${s.id}-640.webp`), 640, 320)

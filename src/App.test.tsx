@@ -30,11 +30,11 @@ describe('device-friendly glass', () => {
   })
 
   it('adds the blur back only on devices with a mouse or trackpad', () => {
-    expect(css()).toMatch(/@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)\s*\{[^@]*\.glass\s*\{[^}]*backdrop-filter:\s*blur/)
+    expect(css()).toMatch(/@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)\s*\{[^@]*\.glass[\s,][^{]*\{[^}]*backdrop-filter:\s*blur/)
   })
 
-  it('keeps a frosted navbar everywhere, since it is a single element', () => {
-    expect(css()).toMatch(/\.glass-nav\s*\{[^}]*-webkit-backdrop-filter:\s*blur/)
+  it('frosts the navbar on mouse/trackpad devices (touch devices get a near-solid bar, see touchRendering.test)', () => {
+    expect(css()).toMatch(/@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)\s*\{[^@]*\.glass-nav\s*\{[^}]*-webkit-backdrop-filter:\s*blur/)
   })
 })
 

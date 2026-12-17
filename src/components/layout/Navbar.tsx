@@ -5,12 +5,10 @@ import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { Logo } from '../brand/Logo'
 import { Icon } from '../ui/Icon'
 
-const ids = navItems.map((n) => n.id)
-
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const active = useScrollSpy(ids)
+  const active = useScrollSpy()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
 
@@ -31,8 +29,15 @@ export function Navbar() {
     }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    // The menu only exists below md. If the screen becomes wider while it is open (a phone rotated to landscape),
+    // the menu and its toggle disappear: close it so the page is not left scroll-locked with no way out.
+    const wide = window.matchMedia('(min-width: 768px)')
+    const onWide = (e: { matches: boolean }) => e.matches && setOpen(false)
+    if (wide.matches) setOpen(false)
+    wide.addEventListener?.('change', onWide)
     return () => {
       document.removeEventListener('keydown', onKey)
+      wide.removeEventListener?.('change', onWide)
       document.body.style.overflow = ''
     }
   }, [open])
@@ -44,7 +49,7 @@ export function Navbar() {
           scrolled ? 'glass-nav h-14 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]' : 'h-16 border border-transparent'
         }`}
       >
-        <a href="#top" className="rounded-lg" aria-label="Back to top">
+        <a href="#top" className="rounded-lg" aria-label="Shakil, back to top">
           <Logo />
         </a>
 

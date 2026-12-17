@@ -1,8 +1,10 @@
-import { lazy, Suspense, type CSSProperties } from 'react'
+import { lazy, Suspense, useRef, type CSSProperties } from 'react'
 import { ErrorBoundary } from '../../components/ui/ErrorBoundary'
 import { Icon } from '../../components/ui/Icon'
 import { profile } from '../../content'
 import { useDeferred3D } from '../../hooks/useCanRender3D'
+import { useFinePointer } from '../../hooks/useFinePointer'
+import { useOnScreen } from '../../hooks/useOnScreen'
 import { PortraitFrame } from './PortraitFrame'
 import { RotatingRole } from './RotatingRole'
 
@@ -11,20 +13,26 @@ const HeroScene = lazy(() => import('./HeroScene'))
 const delay = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 
 export function Hero() {
-  const can3D = useDeferred3D()
+  // The WebGL orb is desktop-only: on phones it is a large see-through canvas redrawn every frame, which
+  // makes iOS fall behind painting the page. The static glow below already completes the look there.
+  const fine = useFinePointer()
+  const can3D = useDeferred3D(fine) && fine
+  // Endless hero animations (name sweep, ring spin, floating chips, role rotation) stop while the hero is out of view.
+  const hero = useRef<HTMLElement>(null)
+  const inView = useOnScreen(hero)
 
   return (
-    <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 short:min-h-0 short:pt-20 short:pb-8">
-      {/* static backdrop: always present, so the hero is complete without WebGL */}
+    <section ref={hero} id="top" data-paused={inView ? undefined : ''} aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-10 short:min-h-0 short:pt-20 short:pb-8">
+      {/* static backdrop: always present, so the hero is complete without WebGL. Glows are gradients, not blur filters (cheap to paint). */}
       <div className="grid-bg pointer-events-none absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <div className="pointer-events-none absolute -left-40 top-10 -z-20 size-[520px] rounded-full bg-violet/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 -z-20 size-[480px] rounded-full bg-cyan/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-[340px] -top-[140px] -z-20 size-[880px] bg-[radial-gradient(closest-side,rgb(167_139_250/0.18),rgb(167_139_250/0.17)_30%,rgb(167_139_250/0.1)_59%,rgb(167_139_250/0.03)_86%,transparent)]" />
+      <div className="pointer-events-none absolute -right-[308px] -bottom-[180px] -z-20 size-[840px] bg-[radial-gradient(closest-side,rgb(34_211_238/0.13),rgb(34_211_238/0.12)_29%,rgb(34_211_238/0.075)_57%,rgb(34_211_238/0.024)_86%,transparent)]" />
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] short:grid-cols-[1.35fr_0.65fr] short:gap-6">
         <div className="order-2 text-center lg:order-1 lg:text-left short:order-1 short:text-left">
           <p style={delay(0)} className="rise glass mb-6 short:mb-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-text">
             <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full rounded-full bg-green opacity-75 motion-safe:animate-ping" />
+              <span className="absolute inline-flex size-full rounded-full bg-green opacity-75 fine:motion-safe:animate-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-green" />
             </span>
             {profile.availability}
@@ -37,7 +45,7 @@ export function Hero() {
             <span className="text-gradient-animated">MD Shakil Khan</span>
           </h1>
           <p style={delay(0.22)} className="rise mt-5 text-xl font-medium text-text sm:text-2xl short:mt-2 short:text-lg">
-            <RotatingRole roles={profile.roles} />
+            <RotatingRole roles={profile.roles} paused={!inView} />
           </p>
           <p style={delay(0.3)} className="rise mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0 short:mx-0 short:mt-2 short:text-sm">
             {profile.tagline}
@@ -89,13 +97,13 @@ export function Hero() {
               </ErrorBoundary>
             )}
           </div>
-          <PortraitFrame />
+          <PortraitFrame paused={!inView} />
         </div>
       </div>
 
       <a href="#about" aria-label="Scroll to About" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block">
         <span className="flex h-10 w-6 justify-center rounded-full border border-line pt-2">
-          <span className="h-2 w-1 rounded-full bg-cyan motion-safe:animate-bounce" />
+          <span className="h-2 w-1 rounded-full bg-cyan fine:motion-safe:animate-bounce" />
         </span>
       </a>
     </section>

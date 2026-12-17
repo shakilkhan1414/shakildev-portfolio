@@ -1,6 +1,18 @@
+import { useEffect, useState } from 'react'
 import { profile } from '../../content'
 import { Logo } from '../brand/Logo'
 import { Icon } from '../ui/Icon'
+
+/**
+ * The copyright year. The page is prerendered at build time, and React keeps prerendered text on hydration, so the
+ * year is set again once the page runs: a page built in 2026 still shows the current year in 2027.
+ * The client's first render uses 0 so that the follow-up render always differs and React updates the text.
+ */
+function Year() {
+  const [year, setYear] = useState<number | null>(null)
+  useEffect(() => setYear(new Date().getFullYear()), [])
+  return <span suppressHydrationWarning>{year ?? (typeof window === 'undefined' ? new Date().getFullYear() : 0)}</span>
+}
 
 export function Footer() {
   return (
@@ -9,7 +21,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-2 sm:items-start">
           <Logo />
           <p className="text-sm text-muted">
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}. Built with React, Three.js and a lot of coffee.
+            © <Year /> {profile.name}. Built with React, WebGL and a lot of coffee.
           </p>
         </div>
         <ul className="flex items-center gap-2">

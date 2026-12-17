@@ -82,3 +82,9 @@ it('lists Facebook among the contact channels', () => {
   expect(fb).toHaveAttribute('href', 'https://www.facebook.com/shakil.khan.1414/')
   expect(fb).toHaveAttribute('rel', expect.stringContaining('noopener'))
 })
+
+it('limits the name and email fields to what the server accepts', () => {
+  render(<Contact />)
+  expect(screen.getByLabelText(/name/i)).toHaveAttribute('maxLength', '100')
+  expect(screen.getByLabelText(/email/i)).toHaveAttribute('maxLength', '200')
+})

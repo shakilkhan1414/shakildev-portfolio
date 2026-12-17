@@ -2,7 +2,9 @@ import { MotionConfig } from 'motion/react'
 import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
+import { SvgSprite } from './components/ui/SvgSprite'
 import { Navbar } from './components/layout/Navbar'
+import { motionPolicy } from './lib/motionPolicy'
 import { startSmoothScroll } from './lib/smoothScroll'
 import { About } from './sections/About'
 import { ClientSites } from './sections/ClientSites'
@@ -42,11 +44,11 @@ const Island = ({ children }: { children: ReactNode }) => (
 
 export default function App() {
   useEffect(() => {
-    document.documentElement.classList.add('hydrated')
     return startSmoothScroll()
   }, [])
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={motionPolicy()}>
+      <SvgSprite />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>

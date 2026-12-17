@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Section } from '../components/layout/Section'
 import { Icon, type IconName } from '../components/ui/Icon'
 import { profile } from '../content'
-import { sendContact, validate, type ContactData } from '../lib/contactApi'
+import { LIMITS, sendContact, validate, type ContactData } from '../lib/contactApi'
 
 type Status = 'idle' | 'sending' | 'ok' | 'error' | 'rate_limited' | 'invalid'
 const empty: ContactData = { name: '', email: '', message: '', hp_field: '' }
@@ -86,13 +86,13 @@ export function Contact() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="c-name" className="mb-1.5 block text-sm font-medium text-text">Name</label>
-              <input id="c-name" name="name" autoComplete="name" value={data.name} onChange={set('name')} className={field} placeholder="Your name"
+              <input id="c-name" name="name" autoComplete="name" maxLength={LIMITS.name} value={data.name} onChange={set('name')} className={field} placeholder="Your name"
                 aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-err' : undefined} />
               {errors.name && <p id="c-name-err" className="mt-1.5 text-sm text-pink">{errors.name}</p>}
             </div>
             <div>
               <label htmlFor="c-email" className="mb-1.5 block text-sm font-medium text-text">Email</label>
-              <input id="c-email" name="email" type="email" autoComplete="email" value={data.email} onChange={set('email')} className={field} placeholder="you@company.com"
+              <input id="c-email" name="email" type="email" autoComplete="email" maxLength={LIMITS.email} value={data.email} onChange={set('email')} className={field} placeholder="you@company.com"
                 aria-invalid={!!errors.email} aria-describedby={errors.email ? 'c-email-err' : undefined} />
               {errors.email && <p id="c-email-err" className="mt-1.5 text-sm text-pink">{errors.email}</p>}
             </div>

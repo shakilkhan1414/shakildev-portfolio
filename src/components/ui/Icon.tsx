@@ -18,16 +18,31 @@ const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill
 const icons = { arrowUpRight, code, download, mail, external, facebook, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
 export type IconName = keyof typeof icons
 
-/** Inline SVG icon (Bootstrap Icons, MIT; Fiverr as an "fi" glyph). Decorative unless `label` is given. */
-export function Icon({ name, className = 'size-4', label }: { name: IconName; className?: string; label?: string }) {
-  const svg = icons[name].replace('<svg ', '<svg width="100%" height="100%" ')
+const parsed = Object.fromEntries(
+  Object.entries(icons).map(([name, svg]) => [
+    name,
+    { viewBox: svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 16 16', inner: svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') },
+  ]),
+) as Record<IconName, { viewBox: string; inner: string }>
+
+/** Every icon drawing once, as <symbol>s for the page sprite (see SvgSprite). */
+export function IconSymbols() {
   return (
-    <span
-      className={`inline-block shrink-0 ${className}`}
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <>
+      {(Object.keys(parsed) as IconName[]).map((name) => (
+        <symbol key={name} id={`icon-${name}`} viewBox={parsed[name].viewBox} dangerouslySetInnerHTML={{ __html: parsed[name].inner }} />
+      ))}
+    </>
+  )
+}
+
+/** Icon (Bootstrap Icons, MIT; Fiverr as an "fi" glyph) drawn from the page sprite. Decorative unless `label` is given. */
+export function Icon({ name, className = 'size-4', label }: { name: IconName; className?: string; label?: string }) {
+  return (
+    <span className={`inline-block shrink-0 ${className}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <svg width="100%" height="100%" viewBox={parsed[name].viewBox} fill="currentColor" aria-hidden="true">
+        <use href={`#icon-${name}`} />
+      </svg>
+    </span>
   )
 }

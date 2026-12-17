@@ -37,7 +37,7 @@ export function Fiverr() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative isolate overflow-hidden rounded-3xl border border-[#1dbf73]/25 bg-[linear-gradient(140deg,rgba(29,191,115,0.10),rgba(10,15,31,0.85)_45%,rgba(10,15,31,0.95))] p-6 sm:p-10"
       >
-        <div className="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-[#1dbf73]/20 blur-[90px]" />
+        <div className="pointer-events-none absolute -right-[226px] -top-[226px] -z-10 size-[580px] bg-[radial-gradient(closest-side,rgb(29_191_115/0.16),rgb(29_191_115/0.15)_31%,rgb(29_191_115/0.1)_55%,rgb(29_191_115/0.03)_86%,transparent)]" />
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:radial-gradient(rgba(29,191,115,0.18)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(120deg,transparent_35%,black)]" />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">

@@ -5,6 +5,9 @@
 
 /* Phones turned sideways (wide but very short screens): layouts that stack vertically need a side-by-side variant. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 520px));
+/* Mouse/trackpad devices. Endless decorative animations and hover-only effects use it: on iOS they cost graphics
+   layers, and too many layers make Safari and Chrome paint parts of the page black. Same query as useFinePointer. */
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
 
 @theme {
   --color-bg: #05070f;
@@ -62,7 +65,6 @@
     background: linear-gradient(100deg, #fff 0%, var(--color-cyan) 22%, var(--color-violet) 45%, var(--color-pink) 62%, var(--color-cyan) 82%, #fff 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: gradient-pan 7s ease-in-out infinite alternate;
   }
   /* Glass panels. A backdrop blur is a separate GPU layer per element, and iOS Safari stops painting parts of the
      page (blank areas) when dozens of them are on screen. So touch devices get a slightly more solid panel that
@@ -71,19 +73,22 @@
     background: linear-gradient(160deg, rgb(17 24 48 / 0.9), rgb(10 15 31 / 0.82));
     border: 1px solid var(--color-line);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .glass {
-      background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-  }
-  /* The navbar is one element, so it keeps the frosted look on every device. */
+  /* Navbar: opaque on touch devices, so the page never shows through it while iOS is busy painting. */
   .glass-nav {
-    background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
+    background: linear-gradient(160deg, rgb(17 24 48), rgb(10 15 31));
     border: 1px solid var(--color-line);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glass,
+    .glass-nav {
+      background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    /* The name's colour sweep repaints the hero every frame, so it runs only on desktop; touch gets a still gradient. */
+    .text-gradient-animated {
+      animation: gradient-pan 7s ease-in-out infinite alternate;
+    }
   }
   .grid-bg {
     background-image:
@@ -91,6 +96,13 @@
       linear-gradient(90deg, rgb(148 163 184 / 0.06) 1px, transparent 1px);
     background-size: 56px 56px;
   }
+}
+
+/* A section scrolled out of view (the hero) pauses its endless CSS animations: no work for what nobody sees. */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,8 +113,10 @@
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes gradient-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
-.pop { animation: pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Fill "backwards", not "both": the end state equals the normal style, and a finished animation that is still
+   "filling" keeps its GPU layer, which on iOS pulls the whole page below the hero into one huge layer. */
+.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: var(--d, 0s); }
+.pop { animation: pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 
 /* Motion server-renders scroll-reveal elements at opacity 0.001. Until a section has hydrated (or if JS never runs),
    show them as-is so the prerendered page is fully readable. Each section is checked on its own (App marks its
