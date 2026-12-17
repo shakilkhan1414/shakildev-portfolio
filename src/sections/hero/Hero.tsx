@@ -14,15 +14,15 @@ export function Hero() {
   const can3D = useDeferred3D()
 
   return (
-    <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
+    <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 short:min-h-0 short:pt-20 short:pb-8">
       {/* static backdrop: always present, so the hero is complete without WebGL */}
       <div className="grid-bg pointer-events-none absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <div className="pointer-events-none absolute -left-40 top-10 -z-20 size-[520px] rounded-full bg-violet/20 blur-[120px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 -z-20 size-[480px] rounded-full bg-cyan/15 blur-[120px]" />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="order-2 text-center lg:order-1 lg:text-left">
-          <p style={delay(0)} className="rise glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-text">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] short:grid-cols-[1.35fr_0.65fr] short:gap-6">
+        <div className="order-2 text-center lg:order-1 lg:text-left short:order-1 short:text-left">
+          <p style={delay(0)} className="rise glass mb-6 short:mb-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-text">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full rounded-full bg-green opacity-75 motion-safe:animate-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-green" />
@@ -33,17 +33,17 @@ export function Hero() {
           <p style={delay(0.08)} className="rise mb-3 font-mono text-sm text-cyan">
             <span className="text-muted">&gt;</span> Hello world, I&apos;m
           </p>
-          <h1 style={delay(0.14)} className="rise text-5xl font-bold leading-[1.08] text-text sm:text-6xl lg:text-7xl">
+          <h1 style={delay(0.14)} className="rise text-5xl font-bold leading-[1.08] text-text sm:text-6xl lg:text-7xl short:text-4xl">
             <span className="text-gradient-animated">MD Shakil Khan</span>
           </h1>
-          <p style={delay(0.22)} className="rise mt-5 text-xl font-medium text-text sm:text-2xl">
+          <p style={delay(0.22)} className="rise mt-5 text-xl font-medium text-text sm:text-2xl short:mt-2 short:text-lg">
             <RotatingRole roles={profile.roles} />
           </p>
-          <p style={delay(0.3)} className="rise mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
+          <p style={delay(0.3)} className="rise mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:mx-0 short:mx-0 short:mt-2 short:text-sm">
             {profile.tagline}
           </p>
 
-          <div style={delay(0.38)} className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div style={delay(0.38)} className="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start short:mt-4 short:justify-start">
             <a
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-violet px-6 py-3 font-semibold text-bg shadow-[0_0_32px_-8px_rgba(34,211,238,0.8)] transition hover:brightness-110"
@@ -63,7 +63,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul style={delay(0.46)} className="rise mt-9 flex items-center justify-center gap-2 lg:justify-start">
+          <ul style={delay(0.46)} className="rise mt-9 flex items-center justify-center gap-2 lg:justify-start short:mt-4 short:justify-start">
             {profile.socials.map((s) => (
               <li key={s.label}>
                 <a
@@ -79,7 +79,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="pop relative order-1 lg:order-2">
+        <div className="pop relative order-1 lg:order-2 short:order-2">
           <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[150%] max-w-[760px] -translate-x-1/2 -translate-y-1/2">
             {can3D && (
               <ErrorBoundary>

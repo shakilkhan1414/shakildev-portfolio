@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { currentHeroSceneSettings } from './sceneSettings'
 
 const vertex = /* glsl */ `
   uniform float uTime;
@@ -101,7 +102,7 @@ function Particles({ count, size }: { count: number; size: number }) {
 export default function HeroScene() {
   const wrap = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
-  const mobile = typeof window !== 'undefined' && window.innerWidth < 768
+  const [settings] = useState(currentHeroSceneSettings)
 
   useEffect(() => {
     const el = wrap.current
@@ -115,11 +116,11 @@ export default function HeroScene() {
     <div ref={wrap} className="absolute inset-0" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 6], fov: 45 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+        dpr={settings.dpr}
+        gl={{ antialias: false, alpha: true, powerPreference: settings.powerPreference }}
         frameloop={visible ? 'always' : 'never'}
       >
-        <Particles count={mobile ? 1600 : 5200} size={mobile ? 5 : 4.2} />
+        <Particles count={settings.count} size={settings.size} />
       </Canvas>
     </div>
   )

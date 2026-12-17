@@ -1,5 +1,5 @@
 import { MotionConfig } from 'motion/react'
-import { Suspense, useEffect, type ReactNode } from 'react'
+import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { Navbar } from './components/layout/Navbar'
@@ -15,11 +15,29 @@ import { Stats } from './sections/Stats'
 import { TechStack } from './sections/TechStack'
 import { FeaturedWork } from './sections/work/FeaturedWork'
 
+/**
+ * Marks its island as hydrated. It sits inside the island's Suspense boundary, so its effect only runs once that
+ * section has hydrated. Until then CSS keeps the section's prerendered reveal content visible (see theme.css), so a
+ * slow phone never shows a section blank while its JavaScript is still catching up.
+ */
+function IslandReady() {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    ref.current?.closest('[data-island]')?.setAttribute('data-ready', '')
+  }, [])
+  return <span ref={ref} hidden />
+}
+
 /** Each island hydrates as its own unit (React can yield between sections), and a crash in one section cannot blank the page. */
 const Island = ({ children }: { children: ReactNode }) => (
-  <ErrorBoundary>
-    <Suspense fallback={null}>{children}</Suspense>
-  </ErrorBoundary>
+  <div data-island="" style={{ display: 'contents' }}>
+    <ErrorBoundary>
+      <Suspense fallback={null}>
+        {children}
+        <IslandReady />
+      </Suspense>
+    </ErrorBoundary>
+  </div>
 )
 
 export default function App() {

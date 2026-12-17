@@ -41,7 +41,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
       <div
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 transition-all duration-300 sm:px-5 ${
-          scrolled ? 'glass h-14 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]' : 'h-16 border border-transparent'
+          scrolled ? 'glass-nav h-14 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]' : 'h-16 border border-transparent'
         }`}
       >
         <a href="#top" className="rounded-lg" aria-label="Back to top">
@@ -101,7 +101,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 md:hidden"
+            className="glass-nav mx-auto mt-2 max-w-6xl rounded-2xl p-3 md:hidden"
           >
             <ul className="grid gap-1">
               {navItems.map((n) => (

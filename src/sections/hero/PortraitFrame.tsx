@@ -44,7 +44,7 @@ export function PortraitFrame() {
 
   return (
     <div
-      className="relative mx-auto aspect-square w-[78vw] max-w-[440px] [perspective:1000px]"
+      className="relative mx-auto aspect-square w-[78vw] max-w-[440px] [perspective:1000px] short:w-[min(32vw,72vh)]"
       onPointerMove={onMove}
       onPointerLeave={() => {
         mx.set(0)

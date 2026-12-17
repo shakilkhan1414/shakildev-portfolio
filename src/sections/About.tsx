@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion } from 'motion/react'
 import { Section } from '../components/layout/Section'
 import { Icon } from '../components/ui/Icon'
@@ -16,7 +17,7 @@ export function About() {
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={revealOnce}
           transition={{ duration: 0.7 }}
           className="relative mx-auto w-full max-w-sm"
         >
@@ -43,7 +44,7 @@ export function About() {
                 key={i}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={revealOnce}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
                 className={i === 0 ? 'text-text' : undefined}
               >

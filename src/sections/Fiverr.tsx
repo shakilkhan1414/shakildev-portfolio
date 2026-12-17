@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion } from 'motion/react'
 import { Section } from '../components/layout/Section'
 import { Icon } from '../components/ui/Icon'
@@ -32,7 +33,7 @@ export function Fiverr() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={revealOnce}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative isolate overflow-hidden rounded-3xl border border-[#1dbf73]/25 bg-[linear-gradient(140deg,rgba(29,191,115,0.10),rgba(10,15,31,0.85)_45%,rgba(10,15,31,0.95))] p-6 sm:p-10"
       >
@@ -89,7 +90,7 @@ export function Fiverr() {
                 key={s.label}
                 initial={{ opacity: 0, x: 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                viewport={revealOnce}
                 transition={{ duration: 0.45, delay: 0.1 + i * 0.07 }}
                 className="glass flex items-center gap-3 rounded-2xl px-4 py-3.5 transition hover:border-[#1dbf73]/50"
               >

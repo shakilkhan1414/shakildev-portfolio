@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion } from 'motion/react'
 import { CountUp } from '../components/ui/CountUp'
 import { stats } from '../content'
@@ -11,7 +12,7 @@ export function Stats() {
             key={s.label}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={revealOnce}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="group relative border-line p-6 text-center sm:p-8 [&:not(:last-child)]:md:border-r [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0 [&:nth-child(odd)]:border-r"
           >

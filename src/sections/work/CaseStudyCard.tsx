@@ -1,3 +1,4 @@
+import { revealOnce } from '../../lib/reveal'
 import { motion } from 'motion/react'
 import { DeviceFrame } from '../../components/ui/DeviceFrame'
 import { Icon } from '../../components/ui/Icon'
@@ -22,7 +23,7 @@ export function CaseStudyCard({ study, index }: { study: CaseStudy; index: numbe
       id={`case-${study.slug}`}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={revealOnce}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className={`grid scroll-mt-24 items-center gap-10 lg:gap-12 ${flip ? 'lg:grid-cols-[0.8fr_1.2fr]' : 'lg:grid-cols-[1.2fr_0.8fr]'}`}
     >

@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion } from 'motion/react'
 import { Section } from '../components/layout/Section'
 import { Icon } from '../components/ui/Icon'
@@ -17,7 +18,7 @@ export function OpenSource() {
             key={r.name}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={revealOnce}
             transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
             className="group glass relative flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_20px_60px_-25px_rgba(34,211,238,0.45)]"
           >

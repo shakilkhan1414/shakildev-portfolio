@@ -20,3 +20,39 @@ it('styles every button with a pointer cursor and ships a custom scrollbar', () 
   expect(css).toMatch(/::-webkit-scrollbar-thumb/)
   expect(css).toMatch(/scrollbar-color/)
 })
+
+describe('device-friendly glass', () => {
+  const css = () => readFileSync(join(__dirname, 'styles/theme.css'), 'utf8')
+  const glassRule = (c: string) => c.match(/\.glass\s*\{([^}]*)\}/)?.[1] ?? ''
+
+  it('keeps the costly backdrop blur off the base glass style (phones and tablets get a solid panel)', () => {
+    expect(glassRule(css())).not.toMatch(/backdrop-filter/)
+  })
+
+  it('adds the blur back only on devices with a mouse or trackpad', () => {
+    expect(css()).toMatch(/@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)\s*\{[^@]*\.glass\s*\{[^}]*backdrop-filter:\s*blur/)
+  })
+
+  it('keeps a frosted navbar everywhere, since it is a single element', () => {
+    expect(css()).toMatch(/\.glass-nav\s*\{[^}]*-webkit-backdrop-filter:\s*blur/)
+  })
+})
+
+describe('per-section hydration', () => {
+  it('keeps prerendered reveal content visible per section until that section is hydrated (not the whole page)', () => {
+    const css = readFileSync(join(__dirname, 'styles/theme.css'), 'utf8')
+    expect(css).toMatch(/\[data-island\]:not\(\[data-ready\]\)\s*\[style\*='opacity:0\.001'\]\s*\{[^}]*opacity:\s*1\s*!important/)
+    expect(css).not.toMatch(/html:not\(\.hydrated\)\s*\[style/)
+  })
+
+  it('wraps every section in an island that marks itself ready once hydrated, without adding layout', async () => {
+    const { container } = render(<App />)
+    const islands = [...container.querySelectorAll<HTMLElement>('[data-island]')]
+    expect(islands.length).toBeGreaterThanOrEqual(12)
+    for (const el of islands) {
+      expect(el.style.display).toBe('contents')
+      expect(el.hasAttribute('data-ready')).toBe(true)
+    }
+    for (const s of container.querySelectorAll('main section[id]')) expect(s.closest('[data-island]')).not.toBeNull()
+  })
+})

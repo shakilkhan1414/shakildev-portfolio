@@ -44,10 +44,10 @@ export function TechSphere({ items }: { items: string[] }) {
         const depth = (z2 + 1) / 2
         const node = nodes.current[i]
         if (!node) return
-        node.style.transform = `translate(-50%, -50%) translate3d(${x1 * R}px, ${y2 * R}px, 0) scale(${0.55 + depth * 0.65})`
-        node.style.opacity = String(0.25 + depth * 0.75)
+        // 2D transform + opacity only: no per-chip GPU layer or blur, which iOS Safari can't afford x40 every frame.
+        node.style.transform = `translate(-50%, -50%) translate(${x1 * R}px, ${y2 * R}px) scale(${0.55 + depth * 0.65})`
+        node.style.opacity = String(0.2 + depth * 0.8)
         node.style.zIndex = String(Math.round(depth * 100))
-        node.style.filter = depth < 0.35 ? 'blur(1px)' : 'none'
       })
       if (visible) raf = requestAnimationFrame(frame)
     }
@@ -97,7 +97,7 @@ export function TechSphere({ items }: { items: string[] }) {
       ref={stage}
       data-testid="tech-sphere"
       aria-hidden="true"
-      className="relative mx-auto aspect-square w-full max-w-[520px] cursor-grab touch-none select-none active:cursor-grabbing"
+      className="relative mx-auto aspect-square w-full max-w-[300px] cursor-grab touch-pan-y select-none active:cursor-grabbing sm:max-w-[420px] lg:max-w-[520px]"
     >
       <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.12),transparent_65%)]" />
       <div className="absolute inset-[9%] rounded-full border border-cyan/10" />
@@ -108,10 +108,10 @@ export function TechSphere({ items }: { items: string[] }) {
             ref={(n) => {
               nodes.current[i] = n
             }}
-            className="glass absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-xl px-2.5 py-1.5 will-change-transform"
+            className="absolute left-0 top-0 flex items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-[#0e1530] p-1.5 sm:px-2.5"
           >
             <TechLogo name={name} className="size-5" />
-            <span className="text-xs font-medium text-text">{name}</span>
+            <span className="hidden text-xs font-medium text-text sm:inline">{name}</span>
           </li>
         ))}
       </ul>

@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion } from 'motion/react'
 import { Section } from '../components/layout/Section'
 import { TechLogo } from '../components/ui/TechLogo'
@@ -10,20 +11,16 @@ const sphereItems = skills.flatMap((g) => g.items)
 export function TechStack() {
   const sphere = useCanRender3D()
   return (
-    <Section id="stack" kicker="Tech stack" title={<>Tools I build <span className="text-gradient">with</span></>} intro={sphere ? <span className="hidden lg:inline">Drag the sphere to spin it.</span> : undefined}>
-      <div className={`grid items-center gap-12 ${sphere ? 'lg:grid-cols-[1fr_1fr]' : ''}`}>
-        {sphere && (
-          <div className="hidden lg:block">
-            <TechSphere items={sphereItems} />
-          </div>
-        )}
+    <Section id="stack" kicker="Tech stack" title={<>Tools I build <span className="text-gradient">with</span></>} intro={sphere ? <span>Drag the sphere to spin it.</span> : undefined}>
+      <div className={`grid items-center gap-8 lg:gap-12 ${sphere ? 'lg:grid-cols-[1fr_1fr]' : ''}`}>
+        {sphere && <TechSphere items={sphereItems} />}
         <div className={`grid gap-4 sm:grid-cols-2 ${sphere ? '' : 'lg:grid-cols-3'}`}>
           {skills.map((g, i) => (
             <motion.div
               key={g.group}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={revealOnce}
               transition={{ duration: 0.45, delay: i * 0.05 }}
               className="glass rounded-2xl p-5"
             >

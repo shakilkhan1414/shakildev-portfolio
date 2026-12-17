@@ -1,3 +1,4 @@
+import { revealOnce } from '../lib/reveal'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { useRef } from 'react'
 import { Section } from '../components/layout/Section'
@@ -21,7 +22,7 @@ export function Experience() {
             key={j.company}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={revealOnce}
             transition={{ duration: 0.6, delay: 0.05 }}
             className="relative"
           >
@@ -49,7 +50,7 @@ export function Experience() {
         ))}
       </ol>
 
-      <div className="mt-20 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-cyan">Education</h3>
           {education.map((e) => (

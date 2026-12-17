@@ -3,6 +3,9 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 
+/* Phones turned sideways (wide but very short screens): layouts that stack vertically need a side-by-side variant. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 520px));
+
 @theme {
   --color-bg: #05070f;
   --color-surface: #0a0f1f;
@@ -61,7 +64,22 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: gradient-pan 7s ease-in-out infinite alternate;
   }
+  /* Glass panels. A backdrop blur is a separate GPU layer per element, and iOS Safari stops painting parts of the
+     page (blank areas) when dozens of them are on screen. So touch devices get a slightly more solid panel that
+     looks the same on this dark background, and only mouse/trackpad devices get the real blur. */
   .glass {
+    background: linear-gradient(160deg, rgb(17 24 48 / 0.9), rgb(10 15 31 / 0.82));
+    border: 1px solid var(--color-line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glass {
+      background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  }
+  /* The navbar is one element, so it keeps the frosted look on every device. */
+  .glass-nav {
     background: linear-gradient(160deg, rgb(17 24 48 / 0.72), rgb(10 15 31 / 0.55));
     border: 1px solid var(--color-line);
     backdrop-filter: blur(14px);
@@ -86,6 +104,7 @@
 .rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
 .pop { animation: pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Motion server-renders scroll-reveal elements at opacity 0.001. Until React hydrates (or if JS never runs),
-   show them as-is so the prerendered page is fully readable. App adds .hydrated, which re-enables the reveals. */
-html:not(.hydrated) [style*='opacity:0.001'] { opacity: 1 !important; transform: none !important; }
+/* Motion server-renders scroll-reveal elements at opacity 0.001. Until a section has hydrated (or if JS never runs),
+   show them as-is so the prerendered page is fully readable. Each section is checked on its own (App marks its
+   island data-ready), so a slow phone never blanks sections whose JavaScript has not caught up yet. */
+[data-island]:not([data-ready]) [style*='opacity:0.001'] { opacity: 1 !important; transform: none !important; }

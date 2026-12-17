@@ -1,3 +1,4 @@
+import { revealOnce } from '../../lib/reveal'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 
@@ -8,9 +9,9 @@ export function SectionHeading({ id, kicker, title, intro }: Props) {
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={revealOnce}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-10 max-w-2xl md:mb-12"
+      className="mb-8 max-w-2xl md:mb-10"
     >
       {kicker && (
         <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-cyan">
