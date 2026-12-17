@@ -143,3 +143,30 @@ test('on a phone, the page needs no giant GPU layers and little extra graphics m
   }
   await ctx.close()
 })
+
+for (const width of [360, 390]) {
+  test(`on a ${width}px phone, all six tech chips sit on screen without covering each other`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })
+    const page = await ctx.newPage()
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.waitForTimeout(800)
+    // Room for the drift (7px each way) is included.
+    const boxes = await page.locator('[data-chip]').evaluateAll((els) =>
+      els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => {
+        const r = e.getBoundingClientRect()
+        return { name: e.textContent, left: r.left - 7, right: r.right + 7, top: r.top - 9, bottom: r.bottom + 9 }
+      }),
+    )
+    expect(boxes.map((b) => b.name)).toHaveLength(6)
+    for (const b of boxes) {
+      expect(b.left, `${b.name} left edge`).toBeGreaterThanOrEqual(0)
+      expect(b.right, `${b.name} right edge`).toBeLessThanOrEqual(width)
+    }
+    for (const a of boxes) for (const b of boxes) {
+      if (a === b) continue
+      const overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+      expect(overlap, `${a.name} overlaps ${b.name}`).toBe(false)
+    }
+    await ctx.close()
+  })
+}

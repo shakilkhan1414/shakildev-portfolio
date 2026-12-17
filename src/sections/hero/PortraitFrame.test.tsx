@@ -34,10 +34,10 @@ it('on touch screens, leaves the chips to the CSS drift (no inline transforms), 
   expect(container.querySelector('.portrait-ring')).not.toBeNull()
 })
 
-it('shows four of the six chips on phones, where the outer two would not fit', () => {
+it('shows all six chips on phones too, as on desktop', () => {
   const { container } = render(<PortraitFrame />)
   const onPhones = chipEls(container).filter((c) => !/(^|\s)hidden(\s|$)/.test(c.getAttribute('class') ?? ''))
-  expect(onPhones.map((c) => c.textContent)).toEqual(['Laravel', 'React', 'Spring Boot', 'Flutter'])
+  expect(onPhones.map((c) => c.textContent)).toEqual(['Laravel', 'React', 'Next.js', 'TypeScript', 'Spring Boot', 'Flutter'])
 })
 
 it('declares the width the portrait really takes (122% of the frame), matching the preload in index.html', async () => {

@@ -64,7 +64,7 @@ export function About() {
             ))}
           </dl>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:justify-start">
             <a href={profile.cvUrl} download className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-violet px-6 py-3 font-semibold text-bg transition hover:brightness-110">
               <Icon name="download" /> Download CV
             </a>
