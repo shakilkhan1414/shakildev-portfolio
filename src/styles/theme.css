@@ -90,6 +90,21 @@
       animation: gradient-pan 7s ease-in-out infinite alternate;
     }
   }
+  /* Touch screens: the hero portrait's ring spins and its tech chips drift (float up and down while swaying side to
+     side), as plain CSS animations of transform. The phone's compositor runs those with no main-thread work per frame;
+     JS-driven motion here more than doubled the main thread's load (12% to 28%). Flat 2D only, never perspective or
+     preserve-3d: those 3D layers are what ran iOS out of graphics memory. Paused once the hero is off screen
+     ([data-paused]). Mouse/trackpad devices get the real 3D version from PortraitFrame instead. */
+  @media (prefers-reduced-motion: no-preference) {
+    @media not all and (hover: hover) and (pointer: fine) {
+      .portrait-ring {
+        animation: portrait-spin 9s linear infinite;
+      }
+      .portrait-chip {
+        animation: chip-drift 8s ease-in-out infinite;
+      }
+    }
+  }
   .grid-bg {
     background-image:
       linear-gradient(rgb(148 163 184 / 0.06) 1px, transparent 1px),
@@ -112,6 +127,13 @@
 /* Hero entrance runs in CSS so the prerendered hero paints before JavaScript loads. */
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes gradient-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes portrait-spin { to { transform: rotate(360deg); } }
+@keyframes chip-drift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(7px, -9px); }
+  50% { transform: translate(0, -2px); }
+  75% { transform: translate(-7px, -9px); }
+}
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 /* Fill "backwards", not "both": the end state equals the normal style, and a finished animation that is still
    "filling" keeps its GPU layer, which on iOS pulls the whole page below the hero into one huge layer. */

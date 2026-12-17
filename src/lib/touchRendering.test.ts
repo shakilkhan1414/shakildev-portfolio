@@ -43,9 +43,12 @@ it('gives the navbar an opaque background on touch devices, so content never sho
   expect(fineBlocks.some((b) => /\.glass-nav \{/.test(b))).toBe(true)
 })
 
-it('does not pull the stats strip up over the hero', () => {
+it('keeps a gap between the hero and the stats strip, never pulling it up over the hero', () => {
+  // The browser treats the hero's moving parts as able to reach the hero's clipped edge. Content touching that edge
+  // counts as overlapping them, and gets lifted, with everything after it, into one giant GPU layer: the iOS black areas.
   const stats = sources.find(({ p }) => /Stats\.tsx$/.test(p))!.s
   expect(stats).not.toMatch(/-mt-\d/)
+  expect(stats).toMatch(/aria-label="Highlights" className="[^"]*\bmt-2\b/)
 })
 
 it('lets the hero entrance animations end, so they release their layers (fill backwards, not both/forwards)', () => {
@@ -59,4 +62,20 @@ it('lets the hero entrance animations end, so they release their layers (fill ba
 
 it('pauses CSS animations inside a paused section (the hero once it is scrolled away)', () => {
   expect(css).toMatch(/\[data-paused\][^{]*\{[^}]*animation-play-state:\s*paused/)
+})
+
+it('moves the hero portrait on touch screens only with flat 2D CSS animations, never 3D, and not under reduced motion', () => {
+  const block = css.match(/@media \(prefers-reduced-motion: no-preference\) \{\s*@media not all and \(hover: hover\) and \(pointer: fine\) \{([\s\S]*?)\n    \}/)?.[1]
+  expect(block, 'touch-only, motion-allowed block').toBeDefined()
+  const animated = [...block!.matchAll(/\.([\w-]+) \{\s*animation: ([\w-]+)/g)].map((m) => [m[1], m[2]])
+  expect(animated).toEqual([['portrait-ring', 'portrait-spin'], ['portrait-chip', 'chip-drift']])
+  for (const [, name] of animated) {
+    const frames = css.split('@keyframes ').find((k) => k.startsWith(`${name} {`)) ?? ''
+    expect(frames, name).toMatch(/transform:/)
+    expect(frames, name).not.toMatch(/3d|translateZ|rotate[XY]|perspective|opacity|filter|width|height|top|left/)
+  }
+  // Only the portrait uses these classes, inside the hero, which pauses its animations once scrolled away.
+  const users = sources.filter(({ s }) => /portrait-(ring|chip)/.test(s)).map(({ p }) => p.split(/[\\/]/).pop())
+  expect(users).toEqual(['PortraitFrame.tsx'])
+  expect(sources.find(({ p }) => /hero[\\/]Hero\.tsx$/.test(p))!.s).toMatch(/data-paused=\{inView \? undefined : ''\}/)
 })

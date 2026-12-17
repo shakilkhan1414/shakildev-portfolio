@@ -21,9 +21,23 @@ it('keeps the 3D tilt and pop-out depth on mouse/trackpad devices', () => {
   expect(all(container).some((el) => /translateZ/.test(el.style.transform))).toBe(true)
 })
 
-it('does not float the tech chips on touch devices', () => {
+const chipEls = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>('[data-chip]')]
+
+it('on touch screens, leaves the chips to the CSS drift (no inline transforms), each at a different point of it', () => {
   const { container } = render(<PortraitFrame />)
-  container.querySelectorAll<HTMLElement>('[data-chip]').forEach((c) => expect(c.style.transform).toBe(''))
+  const chips = chipEls(container)
+  chips.forEach((c) => {
+    expect(c.style.transform).toBe('')
+    expect(c.getAttribute('class')).toMatch(/\bportrait-chip\b/)
+  })
+  expect(new Set(chips.map((c) => c.style.animationDelay)).size).toBe(chips.length)
+  expect(container.querySelector('.portrait-ring')).not.toBeNull()
+})
+
+it('shows four of the six chips on phones, where the outer two would not fit', () => {
+  const { container } = render(<PortraitFrame />)
+  const onPhones = chipEls(container).filter((c) => !/(^|\s)hidden(\s|$)/.test(c.getAttribute('class') ?? ''))
+  expect(onPhones.map((c) => c.textContent)).toEqual(['Laravel', 'React', 'Spring Boot', 'Flutter'])
 })
 
 it('declares the width the portrait really takes (122% of the frame), matching the preload in index.html', async () => {

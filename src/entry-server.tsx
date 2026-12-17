@@ -3,7 +3,10 @@ import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
 import { SvgSprite } from './components/ui/SvgSprite'
 
-/** Used at build time by scripts/prerender.mjs to produce static HTML for SEO and fast first paint. */
+/**
+ * Used at build time by scripts/prerender.mjs to produce static HTML for SEO and fast first paint.
+ * @public (imported from the built file, so code scanners cannot see the use)
+ */
 export function render(): string {
   return renderToString(
     <StrictMode>

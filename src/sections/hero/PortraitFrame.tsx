@@ -4,13 +4,14 @@ import { TechLogo } from '../../components/ui/TechLogo'
 import { useFinePointer } from '../../hooks/useFinePointer'
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
 
+// The two chips furthest out (Next.js, TypeScript) do not fit beside the portrait on phones.
 const chips = [
-  { label: 'Laravel', cls: 'left-[-6%] top-[14%]', delay: 0 },
-  { label: 'React', cls: 'right-[-4%] top-[8%]', delay: 0.8 },
-  { label: 'Next.js', cls: 'left-[-16%] top-[42%]', delay: 1.2 },
-  { label: 'TypeScript', cls: 'right-[-16%] top-[34%]', delay: 2 },
-  { label: 'Spring Boot', cls: 'right-[-10%] top-[62%]', delay: 1.6 },
-  { label: 'Flutter', cls: 'left-[-8%] top-[70%]', delay: 2.4 },
+  { label: 'Laravel', cls: 'inline-flex left-[-6%] top-[14%]', delay: 0 },
+  { label: 'React', cls: 'inline-flex right-[-4%] top-[8%]', delay: 0.8 },
+  { label: 'Next.js', cls: 'hidden sm:inline-flex left-[-16%] top-[42%]', delay: 1.2 },
+  { label: 'TypeScript', cls: 'hidden sm:inline-flex right-[-16%] top-[34%]', delay: 2 },
+  { label: 'Spring Boot', cls: 'inline-flex right-[-10%] max-sm:right-[-6%] top-[62%]', delay: 1.6 },
+  { label: 'Flutter', cls: 'inline-flex left-[-8%] top-[70%]', delay: 2.4 },
 ]
 
 /**
@@ -21,8 +22,9 @@ export const PORTRAIT_SIZES = '(orientation: landscape) and (max-height: 520px) 
 
 /**
  * Cut-out portrait that "pops" out of a holographic ring: one copy clipped to the circle, one to the area above its centre.
- * The 3D tilt, depth and floating chips run only on mouse/trackpad devices; on touch devices it is flat, because
- * iOS runs out of graphics memory with 3D layers and endless animations and leaves parts of the page black.
+ * On mouse/trackpad devices it tilts toward the pointer in real 3D and the chips float in front of it. Touch screens
+ * get flat 2D CSS animations instead (.portrait-ring / .portrait-chip in theme.css): the ring spins and the chips
+ * drift. 3D layers are what made iOS run out of graphics memory and leave parts of the page black.
  */
 export function PortraitFrame({ paused = false }: { paused?: boolean }) {
   const reduced = useReducedMotionPref()
@@ -65,7 +67,7 @@ export function PortraitFrame({ paused = false }: { paused?: boolean }) {
     >
       <motion.div style={depth ? { rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' } : undefined} className="relative size-full">
         {/* rotating holographic ring */}
-        <div className="absolute inset-0 rounded-full p-[2px] [background:conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)] fine:motion-safe:animate-[spin_9s_linear_infinite]">
+        <div className="portrait-ring absolute inset-0 rounded-full p-[2px] [background:conic-gradient(from_0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee)] fine:motion-safe:animate-[spin_9s_linear_infinite]">
           <div className="size-full rounded-full bg-bg" />
         </div>
         <div className="absolute inset-[3%] rounded-full bg-[radial-gradient(circle_at_50%_35%,#16386a_0%,#0b1430_55%,#070b18_100%)] shadow-[inset_0_0_60px_rgba(34,211,238,0.18),0_0_80px_-10px_rgba(167,139,250,0.45)]" />
@@ -93,8 +95,9 @@ export function PortraitFrame({ paused = false }: { paused?: boolean }) {
           <motion.span
             key={c.label}
             data-chip
-            className={`glass absolute z-10 hidden items-center gap-1.5 rounded-full py-1.5 pl-2 pr-3 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] sm:inline-flex ${c.cls}`}
-            style={depth ? { z: 60 } : undefined}
+            className={`portrait-chip glass absolute z-10 items-center gap-1.5 rounded-full py-1.5 pl-2 pr-3 font-mono text-xs text-text shadow-[0_0_20px_-6px_rgba(34,211,238,0.6)] ${c.cls}`}
+            // Each chip starts at a different point of the touch-screen drift, so they never move in step.
+            style={depth ? { z: 60 } : { animationDelay: `-${c.delay * 2}s` }}
             animate={depth && !paused ? { y: [0, -10, 0] } : depth ? { y: 0 } : undefined}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: c.delay }}
           >

@@ -111,3 +111,35 @@ test('every logo and icon points at a drawing in the page sprite, and draws', as
   expect(result.missing).toEqual([])
   expect(result.blank).toEqual([])
 })
+
+// Guards the iOS black-area bug: on a phone the page must not need giant GPU layers or much more graphics memory than
+// the page itself, with the hero's touch animations running and anywhere down the page. Measured in Edge with an
+// iPhone profile (WebKit has no layer inspection); this is how the bug was found and its fixes were checked.
+test('on a phone, the page needs no giant GPU layers and little extra graphics memory', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'layer inspection needs Chromium')
+  const { devices } = await import('@playwright/test')
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] })
+  const page = await ctx.newPage()
+  const cdp = await ctx.newCDPSession(page)
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.waitForTimeout(1500)
+  let layers: { width: number; height: number; drawsContent: boolean }[] = []
+  cdp.on('LayerTree.layerTreeDidChange', (e) => { if (e.layers) layers = e.layers })
+  await cdp.send('LayerTree.enable')
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (const at of [0, 0.25, 0.5, 0.75]) {
+    await page.evaluate((y) => window.scrollTo(0, y), height * at)
+    // Let the sections' one-off fade-ins finish: they hold short-lived layers while they run, on the old page too.
+    await page.waitForTimeout(2000)
+    await page.evaluate(() => window.scrollBy(0, 1))
+    await page.waitForTimeout(500)
+    const drawn = layers.filter((l) => l.drawsContent)
+    // The page's own scrolling layer is the only one allowed to be taller than two screens.
+    const giant = drawn.filter((l) => l.height > 2 * 844 && l.height < height - 10).map((l) => `${l.width}x${l.height}`)
+    const pageLayer = drawn.reduce((s, l) => (l.height >= height - 10 ? s + l.width * l.height : s), 0)
+    const extraMB = ((drawn.reduce((s, l) => s + l.width * l.height, 0) - pageLayer) * 4 * 9) / 1e6
+    expect(giant, `giant layers at ${at * 100}%`).toEqual([])
+    expect(extraMB, `graphics memory beyond the page layer at ${at * 100}%`).toBeLessThan(40)
+  }
+  await ctx.close()
+})
