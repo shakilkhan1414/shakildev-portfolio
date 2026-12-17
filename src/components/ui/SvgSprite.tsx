@@ -1,3 +1,4 @@
+import arrowUp from 'bootstrap-icons/icons/arrow-up.svg?raw'
 import arrowUpRight from 'bootstrap-icons/icons/arrow-up-right.svg?raw'
 import code from 'bootstrap-icons/icons/code-slash.svg?raw'
 import download from 'bootstrap-icons/icons/download.svg?raw'
@@ -27,7 +28,7 @@ import { logoId } from './TechLogo'
 
 const fiverr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><text x="8" y="13.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-.6">fi</text></svg>`
 
-const icons = { arrowUpRight, code, download, mail, external, facebook, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
+const icons = { arrowUp, arrowUpRight, code, download, mail, external, facebook, geo, github, linkedin, menu, phone, send, stars, whatsapp, close, fiverr }
 export type IconName = keyof typeof icons
 
 // Named imports keep the build small (the package has 3000+ icons). Brand colours live in TechLogo's logoHex.

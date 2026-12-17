@@ -4,13 +4,14 @@ import { TechLogo } from '../../components/ui/TechLogo'
 import { useFinePointer } from '../../hooks/useFinePointer'
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref'
 
-// On phones the chips furthest out sit closer in (max-sm:), so all six fit on a 360px screen with room to drift.
+// On phones (max-sm:) the outer chips sit closer in, so all six fit a 360px screen with room to drift, and the
+// right-hand column sits a little lower, echoing the left one (14/42/70%) at 17/45/73%.
 const chips = [
   { label: 'Laravel', cls: 'inline-flex left-[-6%] top-[14%]', delay: 0 },
-  { label: 'React', cls: 'inline-flex right-[-4%] top-[8%]', delay: 0.8 },
+  { label: 'React', cls: 'inline-flex right-[-4%] top-[8%] max-sm:top-[17%]', delay: 0.8 },
   { label: 'Next.js', cls: 'inline-flex left-[-16%] max-sm:left-[-5%] top-[42%]', delay: 1.2 },
-  { label: 'TypeScript', cls: 'inline-flex right-[-16%] max-sm:right-[-5%] top-[34%]', delay: 2 },
-  { label: 'Spring Boot', cls: 'inline-flex right-[-10%] max-sm:right-[-6%] top-[62%]', delay: 1.6 },
+  { label: 'TypeScript', cls: 'inline-flex right-[-16%] max-sm:right-[-5%] top-[34%] max-sm:top-[45%]', delay: 2 },
+  { label: 'Spring Boot', cls: 'inline-flex right-[-10%] max-sm:right-[-6%] top-[62%] max-sm:top-[73%]', delay: 1.6 },
   { label: 'Flutter', cls: 'inline-flex left-[-8%] top-[70%]', delay: 2.4 },
 ]
 

@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { Footer } from './components/layout/Footer'
+import { BackToTop } from './components/ui/BackToTop'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { Navbar } from './components/layout/Navbar'
 import { motionPolicy } from './lib/motionPolicy'
@@ -64,6 +65,7 @@ export default function App() {
         <Island><Contact /></Island>
       </main>
       <Island><Footer /></Island>
+      <Island><BackToTop /></Island>
     </MotionConfig>
   )
 }

@@ -170,3 +170,21 @@ for (const width of [360, 390]) {
     await ctx.close()
   })
 }
+
+for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
+  test(`a back-to-top button appears after scrolling and returns to the top (${vp.width}px)`, async ({ page }) => {
+    await page.setViewportSize(vp)
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const button = page.getByRole('button', { name: 'Back to top' })
+    await expect(button).toBeHidden()
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.6))
+    await expect(button).toBeVisible()
+    const box = (await button.boundingBox())!
+    expect(box.width).toBeGreaterThanOrEqual(44)
+    expect(box.x + box.width).toBeLessThanOrEqual(vp.width)
+    expect(box.y + box.height).toBeLessThanOrEqual(vp.height)
+    await button.click()
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(5)
+    await expect(button).toBeHidden()
+  })
+}

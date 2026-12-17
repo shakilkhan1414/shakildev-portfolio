@@ -22,7 +22,7 @@ export function Hero() {
   const inView = useOnScreen(hero)
 
   return (
-    <section ref={hero} id="top" data-paused={inView ? undefined : ''} aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-10 short:min-h-0 short:pt-20 short:pb-8">
+    <section ref={hero} id="top" tabIndex={-1} data-paused={inView ? undefined : ''} aria-label="Introduction" className="relative isolate outline-none flex min-h-[100svh] items-center overflow-hidden pt-24 pb-10 short:min-h-0 short:pt-20 short:pb-8">
       {/* static backdrop: always present, so the hero is complete without WebGL. Glows are gradients, not blur filters (cheap to paint). */}
       <div className="grid-bg pointer-events-none absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <div className="pointer-events-none absolute -left-[340px] -top-[140px] -z-20 size-[880px] bg-[radial-gradient(closest-side,rgb(167_139_250/0.18),rgb(167_139_250/0.17)_30%,rgb(167_139_250/0.1)_59%,rgb(167_139_250/0.03)_86%,transparent)]" />

@@ -19,3 +19,9 @@ export function startSmoothScroll(): () => void {
     lenis = null
   }
 }
+
+/** Scrolls back to the top: through Lenis where it runs (desktop), natively elsewhere; instantly under reduced motion. */
+export function scrollToTop(): void {
+  if (lenis) lenis.scrollTo(0)
+  else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
