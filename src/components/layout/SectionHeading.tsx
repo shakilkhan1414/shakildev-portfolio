@@ -11,7 +11,7 @@ export function SectionHeading({ id, kicker, title, intro }: Props) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={revealOnce}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-8 max-w-2xl md:mb-10"
+      className="mb-8 md:mb-10"
     >
       {kicker && (
         <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-cyan">
@@ -19,10 +19,10 @@ export function SectionHeading({ id, kicker, title, intro }: Props) {
           {kicker}
         </p>
       )}
-      <h2 id={id} className="text-3xl font-bold leading-tight text-text sm:text-4xl md:text-5xl">
+      <h2 id={id} className="text-balance text-3xl font-bold leading-tight text-text sm:text-4xl md:text-5xl">
         {title}
       </h2>
-      {intro && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
+      {intro && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
     </motion.div>
   )
 }
